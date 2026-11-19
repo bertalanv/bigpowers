@@ -56,3 +56,7 @@ specs/benchmarks/reports/traces/
 !.bigpowers/mcp.profile.yaml
 # Reviewed exceptions of the commit secret scan (e86s03).
 !.bigpowers/secret-allowlist
+
+# Fork-only personal area (local tracking docs, personal tooling)
+personal/*
+!personal/README.md
