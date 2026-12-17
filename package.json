@@ -36,9 +36,6 @@
     ],
     "skills": [
       "./.pi/skills"
-    ],
-    "prompts": [
-      "./.pi/prompts"
     ]
   },
   "author": "Daniel",
