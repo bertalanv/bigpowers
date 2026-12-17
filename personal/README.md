@@ -7,8 +7,9 @@ machine, including the 10-VM swarm. Everything else under `personal/` is local-o
 ## Why this fork exists
 
 Upstream bigpowers is the base methodology. This fork is the **single runtime** for a
-personal 10-VM agentic swarm: every machine installs the pi package from `origin/main`,
-so this fork is the fleet's source of truth. It is deliberately kept as close to
+personal 10-VM agentic swarm: every machine runs the fork as a dependency of the
+pi-berszi pi package (see Fleet install & update), so this fork's `main` is the fleet's
+source of truth. It is deliberately kept as close to
 upstream as possible — personal changes are few, deliberate, and tracked in
 `personal/VERSION.md`.
 
@@ -16,28 +17,38 @@ upstream as possible — personal changes are few, deliberate, and tracked in
 
 ```
 upstream → danielvm-git/bigpowers   (base — upstream publishes here)
-origin   → bertalanv/bigpowers      (this fork — the fleet tracks its main)
+origin   → bertalanv/bigpowers      (this fork — pi-berszi's lock pins a commit of its main)
 ```
 
-- One local clone, two named remotes.
+- One local clone plus the pi agent clone, both on two named remotes.
 - Local `main` = upstream + personal commits, linear history.
-- The pi package `git:github.com/bertalanv/bigpowers` resolves `main` at
-  install/update time — repo identity is URL-based, so moving the local clone
-  changes nothing (done 2026-10-12: `~/Documents/notebooks/bigpowers` → `~/dev/bigpowers`,
-  to leave the iCloud-sync zone).
+- The fork is referenced by URL (`github:bertalanv/bigpowers`), so moving the
+  local clone changes nothing (done 2026-10-12: `~/Documents/notebooks/bigpowers` →
+  `~/dev/bigpowers`, to leave the iCloud-sync zone).
 
 ## Fleet install & update (per machine)
 
+bigpowers ships as a **dependency of pi-berszi** (`github:bertalanv/bigpowers` in its
+`package.json`) — one install, one update channel for the whole personal setup:
+
 ```bash
 # once per machine (requires pi + Node.js)
-pi install git:github.com/bertalanv/bigpowers
+pi install git:github.com/bertalanv/pi-berszi
 
-# whenever main moves
-pi update git:github.com/bertalanv/bigpowers   # or: pi use update --extensions
-pi list    # verify: shows git:github.com/bertalanv/bigpowers
+# whenever pi-berszi moves (including bigpowers bumps)
+pi update git:github.com/bertalanv/pi-berszi   # or: pi use update --extensions
+pi list    # verify: shows git:github.com/bertalanv/pi-berszi
 ```
 
-Don't pin a tag or commit — the install tracks `main`, so updates follow pushes.
+The exact bigpowers commit the fleet runs is **pinned in pi-berszi's
+`package-lock.json`** (resolved from this repo's `main` at lock time). To move the
+fleet to a new bigpowers `main`: rebase + push here, then in pi-berszi run
+`npm install` (refreshes the lock), bump its version, commit + push — the fleet
+picks it up on its next `pi update`.
+
+(2026-12-17: migrated from the standalone `pi install git:github.com/bertalanv/bigpowers`
+channel. Machines still on the old install: `pi update` pi-berszi first, then
+`pi remove git:github.com/bertalanv/bigpowers`, so skills load from one place.)
 
 ## Syncing upstream (manual, review built in)
 
