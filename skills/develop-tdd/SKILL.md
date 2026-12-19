@@ -1,10 +1,4 @@
 ---
-# story: e80s01
-# story: e80s03
-# story: e51s04
-# story: e45s06
-# story: e45s08
-# story: e45s34
 name: develop-tdd
 model: sonnet
 metadata: {bigpowers-effort: standard}
@@ -62,7 +56,7 @@ GREEN:  Write minimal code to pass → test passes → commit: feat(<scope>): ..
 REFACTOR (optional): clean up → commit: refactor(<scope>): ...
 ```
 
-> **Two-commit red/green policy (HARD GATE — e45s08)** — Each behavior cycle requires **two separate commits**: (1) test-only commit that fails in CI (RED), then (2) implementation commit that makes it pass (GREEN). Never combine test + fix in one commit. Before proceeding, run the mechanical RED isolation check:
+> **Two-commit red/green policy (HARD GATE)** — Each behavior cycle requires **two separate commits**: (1) test-only commit that fails in CI (RED), then (2) implementation commit that makes it pass (GREEN). Never combine test + fix in one commit. Before proceeding, run the mechanical RED isolation check:
 
 ```bash
 bash scripts/verify-tdd-red-commit.sh
@@ -70,11 +64,11 @@ bash scripts/verify-tdd-red-commit.sh
 
 Show `git log -2 --oneline` **and** the script output as evidence. If the test-only commit passes in isolation, the RED gate is violated — stop and fix before GREEN.
 
-> **tasks.yaml ledger (e45s06)** — After each task's `verify:` exits 0, update `eNNsYY-tasks.yaml`: set that task's `status: passing`. Story-level `status: passing` only when all tasks pass.
+> **tasks.yaml ledger** — After each task's `verify:` exits 0, update `eNNsYY-tasks.yaml`: set that task's `status: passing`. Story-level `status: passing` only when all tasks pass.
 
 ### 3. Incremental Loop
 
-> **Snapshot-before-transition (e45s34):** Before each RED → GREEN or GREEN → REFACTOR transition, create a checkpoint so a failed transition can be rolled back cleanly:
+> **Snapshot-before-transition:** Before each RED → GREEN or GREEN → REFACTOR transition, create a checkpoint so a failed transition can be rolled back cleanly:
 
 ```bash
 bash scripts/bp-yaml-snapshot.sh specs/state.yaml   # if state changed this cycle
@@ -137,4 +131,3 @@ At story completion, if the story was sized with BCP Plus (13-dimension breakdow
 → verify: `test -x scripts/verify-tdd-red-commit.sh && bash scripts/verify-tdd-red-commit.sh --self-test && grep -q 'verify-tdd-red-commit' skills/develop-tdd/SKILL.md && echo OK`
 
 
-<!-- story: e02s04 -->

@@ -1,5 +1,4 @@
 ---
-# story: e51s04
 name: fix-bug
 model: sonnet
 metadata: {bigpowers-effort: standard}
@@ -14,7 +13,7 @@ Orchestrates **fix_bug** flow without mixing epic build state.
 
 > **HARD GATE** — Set `specs/state.yaml` `active_flow: fix_bug` and `bug_cycle.current_step: 1` before starting.
 
-## Discovered gate failures (e51s04)
+## Discovered gate failures
 
 Valid entry **without a user-reported bug** when:
 

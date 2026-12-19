@@ -10,16 +10,6 @@ description: >
   the user says "security review" or "scan for vulns".
 ---
 
-<!-- story: e45s41 -->
-<!-- story: e45s18 -->
-<!-- story: e26s01 -->
-<!-- story: e26s02 -->
-<!-- story: e26s03 -->
-<!-- story: e26s04 -->
-<!-- story: e26s05 -->
-<!-- story: e26s06 -->
-<!-- story: e26s07 -->
-<!-- story: e45s26 -->
 
 # Security Review
 
@@ -27,7 +17,7 @@ description: >
 > writes files outside `specs/security/`. Findings below confidence 8/10 are
 > suppressed. Pre-flight: `git rev-parse HEAD >/dev/null 2>&1`
 
-## Parallel worktree mode (e45s18)
+## Parallel worktree mode
 
 When running alongside `audit-code`, use isolated worktrees so scans do not race on the same index:
 
@@ -51,7 +41,7 @@ Each check gets a detached worktree at `.bigpowers/worktrees/review-<name>/`; re
 
 Covered: SQLi, XSS, SSRF, command injection, auth bypass, unsafe deserialization, path traversal, IDOR, crypto flaws, secrets exposure, template injection, NoSQLi
 
-## CWE mapping mandate (e45s26)
+## CWE mapping mandate
 
 Every **new detection rule** added to this skill MUST:
 
@@ -69,7 +59,7 @@ Every **new detection rule** added to this skill MUST:
 
 Before merging a new category, run both fixtures through the detection guidance and confirm positive flags / negative passes.
 
-## SQL-safety doctrine (e45s41 — proven authorship)
+## SQL-safety doctrine
 
 Formal rule for SQL injection classification:
 

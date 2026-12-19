@@ -5,7 +5,6 @@ metadata: {bigpowers-effort: standard}
 description: Reviews working-tree changes, then drafts a Conventional Commits title/body and states the semantic-release version bump a single such commit would imply. Also notes which defensive-code categories were touched. Use when the user wants to commit recent work, prepare a Conventional Commits message, or asks for semantic-release / semver-consistent messaging before git commit.
 ---
 
-<!-- story: e82s02 -->
 
 # Commit Message
 > **HARD GATE** — **HARD GATE** — Commits must follow Conventional Commits spec (type(scope): description). Do NOT use vague messages like 'fix' or 'updates.' The message must explain the 'why,' not the 'what.'
@@ -37,7 +36,7 @@ description: Reviews working-tree changes, then drafts a Conventional Commits ti
 
 ## Checklist before finalizing
 
-- [ ] **Audit pass confirmed (HARD GATE — Issue #182):** In active epic flow, `bash scripts/lib/assert-epic-gate.sh commit` passes.
+- [ ] **Audit pass confirmed (HARD GATE):** In active epic flow, `bash scripts/lib/assert-epic-gate.sh commit` passes.
 - [ ] Type matches the **dominant** user-visible outcome (`feat` vs `fix` vs `perf`, etc.).
 - [ ] **Scope** is a short noun in parentheses if it helps (e.g. `fix(api): …`).
 - [ ] Breaking changes are explicit (`!` and/or `BREAKING CHANGE:` in the body/footer).

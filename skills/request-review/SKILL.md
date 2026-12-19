@@ -1,14 +1,10 @@
 ---
-# story: e45s07
-# story: e45s07
-# story: e45s17
 name: request-review
 model: opus
 metadata: {bigpowers-effort: standard}
 description: Dispatch a fresh reviewer agent with a clean context to critique the code after audit-code passes. The reviewer has no shared state with the coding agent and gives a genuine second opinion. Use after audit-code passes, before committing, or when user wants an independent code review.
 ---
 
-<!-- story: e45s28 -->
 
 # Request Review
 
@@ -31,14 +27,14 @@ If no argument was given, review uncommitted working-tree changes.
 
 **Run `audit-code` first.** Don't waste reviewer attention on hygiene issues you could have caught yourself.
 
-## Santa Method — Dual-Blind AND Gate (e45s07)
+## Santa Method — Dual-Blind AND Gate
 
 Use **two independent reviewers** (Reviewer A and Reviewer B) with **no shared context** between them or the coding agent.
 
 | Parameter | Value |
 |-----------|-------|
 | Reviewers | 2 (mandatory) |
-| `MAX_REVIEW_ITERATIONS` | **5** (hard cap — e45s28; iteration 6 forbidden) |
+| `MAX_REVIEW_ITERATIONS` | **5** (hard cap; iteration 6 forbidden) |
 | Pass rule | **AND-gate** — both reviewers must pass independently |
 | Blindness | Neither reviewer sees the other's report until both complete |
 
@@ -66,9 +62,9 @@ Write a self-contained brief for each reviewer. Include:
 - What you're most uncertain about (where you want fresh eyes)
 - **Security focus** — If the epic has a `specs/security/epics/<id>/THREAT_MODEL.md`, include the relevant vulnerability categories as reviewer focal points. Also include the false-positive exclusion rules so the reviewer avoids known-safe patterns. Tag the review as `security-sensitive: true` if THREAT_MODEL risk is HIGH+.
 
-### 2. Fan-out parallel reviewers (e45s17)
+### 2. Fan-out parallel reviewers
 
-Beyond the mandatory dual-blind pair (e45s07), optionally dispatch **N dimension-specific subagents in one message** — one check per agent for broader coverage (OpenAI Codex `code-review-*` pattern):
+Beyond the mandatory dual-blind pair, optionally dispatch **N dimension-specific subagents in one message** — one check per agent for broader coverage (OpenAI Codex `code-review-*` pattern):
 
 | Agent | Focus |
 |-------|-------|

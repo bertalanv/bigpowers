@@ -1,17 +1,10 @@
 ---
 name: release-branch
-# story: e14s01 e15s03
 model: haiku
 metadata: {bigpowers-effort: standard}
 description: Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and clean up the worktree. Use when a feature is done and ready to ship, or when user says "release", "merge", or "open a PR".
 ---
 
-<!-- story: e38s07 -->
-<!-- story: e45s15 -->
-<!-- story: e45s32 -->
-<!-- story: e45s39 -->
-<!-- story: e82s02 -->
-<!-- story: e20s02 -->
 
 
 # Release Branch
@@ -59,13 +52,13 @@ git log main...HEAD --format="%B" | grep -qiE 'co[- ]authored[- ]by' && echo "�
 
 - [ ] `specs/security/REVIEW.md` exists and is fresh (matches current branch diff)
 
-### 2b. Audit-code & Traceability gates (HARD GATES — Issue #182)
+### 2b. Audit-code & Traceability gates (HARD GATES)
 
 - [ ] Run `bash scripts/lib/assert-epic-gate.sh release` (asserts `specs/AUDIT_LATEST.md` passed; blocks release on failure).
 - [ ] No unresolved HIGH security findings with confidence ≥ 8 (or documented in `specs/security/EXCEPTIONS.md`).
 - [ ] Run `gate-trace`. FAIL blocks merge; CONCERNS requires explicit override in `specs/state.yaml`. WAIVED if no matrix available.
 
-> **Adversarial refute framing (e45s32):** The final pre-merge check is **refute, not rubber-stamp**. Before declaring ready, actively try to disprove traceability completeness — missing story tags, absent verify evidence, stale security review. Only proceed when refutation fails.
+> **Adversarial refute framing:** The final pre-merge check is **refute, not rubber-stamp**. Before declaring ready, actively try to disprove traceability completeness — missing story tags, absent verify evidence, stale security review. Only proceed when refutation fails.
 
 ### 3. Diff review
 
@@ -121,9 +114,9 @@ bash scripts/merge-pr.sh <pr-number>
 mv specs/epics/eNN-slug specs/epics/archive/
 ```
 
-### 7b. CI verification & agent lock release (e39s02)
+### 7b. CI verification & agent lock release
 
-> **HARD GATE** — Do NOT declare success until CI completes. **Three-independent-facts** (e45s15): commit landed, workflow green, registry visible — see [REFERENCE.md](REFERENCE.md#three-independent-facts-release).
+> **HARD GATE** — Do NOT declare success until CI completes. **Three-independent-facts**: commit landed, workflow green, registry visible — see [REFERENCE.md](REFERENCE.md#three-independent-facts-release).
 
 ```bash
 bash scripts/wait-for-ci.sh --timeout 600 --interval 30

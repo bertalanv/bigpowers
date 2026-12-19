@@ -5,9 +5,6 @@ metadata: {bigpowers-effort: standard}
 description: Create an isolated Git worktree/branch, then verify a clean test baseline before code. Use when starting a feature or task.
 ---
 
-<!-- story: e51s03 -->
-<!-- story: e20s03 -->
-<!-- story: e82s02 -->
 
 
 # Kickoff Branch
@@ -100,7 +97,7 @@ git checkout -b <task-slug>
 
 ### 4. Verify clean baseline
 
-> **HARD GATE (e39s02):** Acquire story lock in `specs/agent-locks.yaml` before running tests.
+> **HARD GATE:** Acquire story lock in `specs/agent-locks.yaml` before running tests.
 
 ```bash
 LOCK="specs/agent-locks.yaml"; STORY="<story-id>"
