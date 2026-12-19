@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: find-way
 phase: discover
 metadata: {bigpowers-effort: standard}

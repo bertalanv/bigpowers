@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: terse-mode
 model: haiku
 metadata: {bigpowers-effort: standard}

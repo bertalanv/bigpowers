@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: using-bigpowers
 model: sonnet
 metadata: {bigpowers-effort: standard}

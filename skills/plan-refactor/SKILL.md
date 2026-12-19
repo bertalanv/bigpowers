@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: plan-refactor
 model: sonnet
 metadata: {bigpowers-effort: standard}

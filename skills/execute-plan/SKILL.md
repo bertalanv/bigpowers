@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: execute-plan
 model: haiku
 metadata: {bigpowers-effort: standard}

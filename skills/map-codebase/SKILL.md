@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: map-codebase
 model: sonnet
 metadata: {bigpowers-effort: standard}

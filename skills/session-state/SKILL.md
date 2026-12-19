@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: session-state
 model: haiku
 metadata: {bigpowers-effort: standard}

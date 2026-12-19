@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: guard-git
 model: haiku
 metadata: {bigpowers-effort: standard}

@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: trace-requirement
 model: haiku
 metadata: {bigpowers-effort: standard}

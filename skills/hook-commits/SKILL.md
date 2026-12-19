@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: hook-commits
 model: haiku
 metadata: {bigpowers-effort: standard}

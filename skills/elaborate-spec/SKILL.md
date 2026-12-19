@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: elaborate-spec
 model: opus
 metadata: {bigpowers-effort: standard}
