@@ -33,7 +33,7 @@ Read `specs/state.yaml` key `workflow_mode` (`team-pr` | `solo-git`). Fall back 
 | **solo-local** | `workflow_mode: solo-git` | Auto: `scripts/land-branch.sh` if present, else fallback (Step 5) |
 | **team-pr** | `workflow_mode: team-pr` (default) | `gh pr create` → `bash scripts/merge-pr.sh <pr>` |
 
-If unsure, prefer **solo-local**. Also read `state.yaml` `vcs.kind`: Git follows the procedures below; Jujutsu uses workspaces/bookmarks and must not call Git-only landing scripts.
+If unsure, prefer **solo-local**.
 
 ## Process
 
@@ -77,18 +77,12 @@ Options: **Release (solo-local)** / **Open PR** / **Keep branch** / **Discard**
 
 ### 5. Integrate
 
-Run `commit-message` first. Git solo-local uses `land-branch.sh`. Jujutsu team mode explicitly advances and pushes a bookmark; `-m` is mandatory for commit/describe operations:
+Run `commit-message` first. Solo-local uses `land-branch.sh`; team-pr uses `gh pr create` / `gh pr merge` (Step 6).
 
 ```bash
-# Git solo-local
+# Solo-local
 bash scripts/land-branch.sh <task-slug> "feat(scope): description"
-# Jujutsu team PR
-jj describe -m "feat(scope): description"
-jj bookmark set <task-slug> -r @
-jj git push -b <task-slug>
 ```
-
-Jujutsu solo-local landing is unsupported: run `bp_require_vcs_operation "$PWD" land-branch` and stop with its remediation instead of invoking the Git backend. A high-risk branch is landed only by a human at a terminal who types the branch name; an agent has no terminal, so `land-branch.sh` stops ([Merge by risk](REFERENCE.md#merge-by-risk)).
 
 ### 6. Create PR (team-pr only)
 
@@ -140,7 +134,7 @@ bash scripts/wait-for-ci.sh --timeout 600 --interval 30
 
 ### 8. Clean up & return
 
-Git: prune worktree, delete branch, return to main. Jujutsu: `jj workspace forget <workspace>` only after integration; do not delete its bookmark implicitly. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
+Prune worktree, delete branch, return to main. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
 
 Report: "Branch released."
 

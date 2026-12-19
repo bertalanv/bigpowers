@@ -2,7 +2,7 @@
 name: kickoff-branch
 model: haiku
 metadata: {bigpowers-effort: standard}
-description: Create an isolated Git worktree/branch or Jujutsu workspace, then verify a clean test baseline before code. Use when starting a feature or task.
+description: Create an isolated Git worktree/branch, then verify a clean test baseline before code. Use when starting a feature or task.
 ---
 
 <!-- story: e51s03 -->
@@ -12,11 +12,11 @@ description: Create an isolated Git worktree/branch or Jujutsu workspace, then v
 
 # Kickoff Branch
 
-> **HARD GATE** — Direct Git work on `main`/`master` or reuse of an unrelated Jujutsu change is prohibited. Create a feature branch/worktree or Jujutsu workspace/change.
+> **HARD GATE** — Direct Git work on `main`/`master` is prohibited. Create a feature branch/worktree.
 >
 > **HARD GATE** — Do NOT proceed with development until **Preflight** passes on the default branch. Red Preflight blocks branch creation and all forward work — invoke `quick-fix` or `fix-bug` per CONVENTIONS § Discovered Defects.
 
-Create an isolated Git worktree or Jujutsu workspace before code. **Preflight must be green** first — solo-default owns the whole tree.
+Create an isolated Git worktree before code. **Preflight must be green** first — solo-default owns the whole tree.
 
 ## Process
 
@@ -24,11 +24,7 @@ Create an isolated Git worktree or Jujutsu workspace before code. **Preflight mu
 
 Ask if not already known: "What's the name of this feature or task?" Use it as the branch name slug (kebab-case, max 40 chars).
 
-### 2. Select the VCS procedure
-
-Read `state.yaml` `vcs.kind`. For `jj`, do not run the Git blocks below: verify with `jj status` and `jj log -r '::@' -n 5`, create isolation with `jj workspace add ../<task-slug> -r @`, then run `jj -R ../<task-slug> describe -m "feat: <task>"`. Record the new stable change ID. For `git`, continue below.
-
-### 2a. Anchor Git on the default branch (main or master)
+### 2. Anchor Git on the default branch (main or master)
 
 > **HARD GATE** — Git kickoff MUST start from an updated, clean default branch in the **primary** repository root (not a linked worktree).
 

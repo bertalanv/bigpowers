@@ -56,16 +56,9 @@ If `AGENTS.md` exists at the project root, read it for project context (stack, c
 
 ### 4. Check VCS state
 
-Read `state.yaml` `vcs.kind` (or resolve `auto`). Use native identity:
-
 ```bash
-# Git
 git status --short; git log --oneline -5; git branch --show-current
-# Jujutsu
-jj status; jj log -r 'mine() & ::@' -n 5
 ```
-
-For Jujutsu, compare stable change IDs and bookmarks with the `vcs` block; never interpret colocated Git's detached HEAD as branch state.
 
 ### 5. Map the lifecycle phase
 
@@ -130,7 +123,7 @@ Loop through all `specs/epics/*/epic.yaml` files and print a summary of story co
 
 ### check-gates (absorbed)
 
-Print `active_flow`, validate YAML, then show `git status` or `jj status` according to `vcs.kind`. Use before handoffs or context transitions.
+Print `active_flow`, validate YAML, then show `git status`. Use before handoffs or context transitions.
 
 ## Handoff
 
