@@ -31,7 +31,7 @@ Prove the fix works. "I think it works" is not evidence. Run the suite, show the
 
 ```bash
 # Run all tests — no filtering
-<full test command from CLAUDE.md>
+<full test command from AGENTS.md>
 ```
 
 - [ ] All tests pass (zero regressions)

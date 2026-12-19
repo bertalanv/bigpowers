@@ -1,4 +1,5 @@
 ---
+disable-model-invocation: true
 name: run-benchmark
 # story: e45s01
 model: haiku

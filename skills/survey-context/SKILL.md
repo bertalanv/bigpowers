@@ -50,9 +50,9 @@ Legacy markdown (`specs/archive/STATE.md`, `RELEASE-PLAN.md`) is **not** SoT if 
 
 → verify: `bash scripts/validate-specs-yaml.sh`
 
-### 3. Read CLAUDE.md
+### 3. Read AGENTS.md
 
-If `CLAUDE.md` exists at the project root, read it for project context (stack, commands, architecture, conventions).
+If `AGENTS.md` exists at the project root, read it for project context (stack, commands, architecture, conventions).
 
 ### 4. Check VCS state
 

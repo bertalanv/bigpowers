@@ -123,14 +123,14 @@ fi
 
 If locked: abort. If unlocked: entry added, proceed.
 
-Run **Preflight** (from `CLAUDE.md` Commands table, or `BP_PREFLIGHT` from `bash scripts/bp-read-agents.sh`) and confirm green before writing any code:
+Run **Preflight** (from `AGENTS.md` Commands table, or `BP_PREFLIGHT` from `bash scripts/bp-read-agents.sh`) and confirm green before writing any code:
 
 ```bash
 # Preflight — project's full local verification stack
 # bigpowers example:
 npm run compliance && bash scripts/run-verification-gates.sh
 
-# Or project-specific from CLAUDE.md / AGENTS.md
+# Or project-specific from AGENTS.md
 ```
 
 - [ ] Preflight passes (all chained gates green)
