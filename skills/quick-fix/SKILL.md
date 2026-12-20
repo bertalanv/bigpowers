@@ -1,6 +1,6 @@
 ---
 name: quick-fix
-description: "Streamlined fast-path for trivial data-only fixes — no TDD, no branching ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate-bug if guardrails trigger."
+description: "Streamlined fast-path for trivial data-only fixes — no TDD, no preflight/worktree ceremony. Collapses 6 skills into 2 for changes that are purely data with no logic risk. Aborts with fallback to investigate-bug if guardrails trigger."
 model: sonnet
 metadata: {bigpowers-effort: standard}
 ---
@@ -49,8 +49,8 @@ If ANY guardrail triggers, **abort immediately** and suggest `investigate-bug` i
 Only 2 skills needed for eligible fixes:
 
 ```
-quick-fix  →  apply change, run one-line verify, commit with fix:
-release-branch  →  merge and ship (existing skill)
+quick-fix  →  branch, apply change, run one-line verify, commit with fix:
+release-branch  →  open PR and merge (existing skill)
 ```
 
 **Skipped skills (with justification):**
@@ -60,7 +60,7 @@ release-branch  →  merge and ship (existing skill)
 | `investigate-bug` | Root cause is obvious (data gap, not logic error) |
 | `diagnose-root` | No isolation needed — the data point is the root cause |
 | `develop-tdd` | No logic to test — single assertion proves correctness |
-| `kickoff-branch` | Change is so small it does not warrant a separate worktree |
+| `kickoff-branch` | Branch created directly by quick-fix (`git checkout -b`) — no kickoff preflight/worktree ceremony for data-only change |
 
 > Justification is included in the `fix:` commit body so the audit trail is preserved.
 
@@ -70,11 +70,19 @@ release-branch  →  merge and ship (existing skill)
 
 Run the entry criteria checklist above. If any criterion fails → abort, suggest `investigate-bug`.
 
-### 2. Apply the fix
+### 2. Branch
+
+Create the branch directly — no kickoff preflight or worktree ceremony:
+
+```bash
+git checkout -b fix/<slug>
+```
+
+### 3. Apply the fix
 
 Make the data change — add the missing key, fix the typo, update the value. Keep it to ≤5 lines in 1 file.
 
-### 3. Verify
+### 4. Verify
 
 Run the single-assertion verify command. Example:
 
@@ -82,7 +90,7 @@ Run the single-assertion verify command. Example:
 grep -q "Bosnia" src/flags.js && echo "FIX VERIFIED" || echo "FIX FAILED"
 ```
 
-### 4. Commit
+### 5. Commit
 
 ```bash
 git add <file>
@@ -93,12 +101,12 @@ Skipped skills (justified for data-only change):
 - investigate-bug: root cause is a data gap, not a logic error
 - diagnose-root: the missing data point is the root cause
 - develop-tdd: single assertion proves correctness
-- kickoff-branch: change is too small for a separate worktree"
+- kickoff-branch: branch created directly (git checkout -b), no preflight/worktree ceremony for data-only change"
 ```
 
-### 5. Release
+### 6. Release
 
-Invoke `release-branch` to merge and ship.
+Invoke `release-branch` to open the PR and merge.
 
 
 ## Example

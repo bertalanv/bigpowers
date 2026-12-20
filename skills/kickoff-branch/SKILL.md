@@ -2,18 +2,18 @@
 name: kickoff-branch
 model: haiku
 metadata: {bigpowers-effort: standard}
-description: Create an isolated Git worktree/branch, then verify a clean test baseline before code. Use when starting a feature or task.
+description: Create an isolated Git branch, then verify a clean test baseline before code. Use when starting a feature or task.
 ---
 
 
 
 # Kickoff Branch
 
-> **HARD GATE** — Direct Git work on `main`/`master` is prohibited. Create a feature branch/worktree.
+> **HARD GATE** — Direct Git work on `main`/`master` is prohibited. Create a feature branch.
 >
 > **HARD GATE** — Do NOT proceed with development until **Preflight** passes on the default branch. Red Preflight blocks branch creation and all forward work — invoke `quick-fix` or `fix-bug` per CONVENTIONS § Discovered Defects.
 
-Create an isolated Git worktree before code. **Preflight must be green** first — solo-default owns the whole tree.
+Create an isolated Git branch before code. **Preflight must be green** first.
 
 ## Process
 
@@ -23,7 +23,7 @@ Ask if not already known: "What's the name of this feature or task?" Use it as t
 
 ### 2. Anchor Git on the default branch (main or master)
 
-> **HARD GATE** — Git kickoff MUST start from an updated, clean default branch in the **primary** repository root (not a linked worktree).
+> **HARD GATE** — Git kickoff MUST start from an updated, clean default branch in the **primary** repository root.
 
 ```bash
 # Detect default branch
@@ -62,36 +62,21 @@ fi
 - **Non-spec dirty files** (src/, scripts/, SKILL.md, …) still enforce the full clean-tree gate.
 - If not on `$DEFAULT` after checkout, stop and fix before continuing.
 
-### 3. Git pre-flight & conflict resolution
+### 3. Branch pre-flight
 
-Before creating the worktree, verify the target environment is clean:
+Before creating the branch, check for an existing branch:
 
 ```bash
-# 1. Check for existing directory
-ls -d ../<task-slug> 2>/dev/null
-
-# 2. Check for existing branch
 git branch --list <task-slug>
-
-# 3. Check for "ghost" worktrees (metadata exists but directory is gone)
-git worktree list | grep "<task-slug>"
 ```
 
 **Handling Conflicts:**
-- **Directory exists:** If `../<task-slug>` already exists, ask the user if they want to use it or delete it.
-- **Branch exists:** If the branch exists but no worktree is attached, ask to use the existing branch (`git worktree add ../<task-slug> <task-slug>`) or delete it.
-- **Ghost worktree:** If `git worktree list` shows the path but the directory is missing, run `git worktree prune` to clear the stale metadata. `bash scripts/cleanup-worktrees.sh` does this plus reports any worktree whose branch is already merged or deleted — advisory only, it prints the `git worktree remove`/`git branch -d` commands rather than running them, so review before acting.
+- **Branch exists:** If the branch exists, ask to use the existing branch (`git checkout <task-slug>`) or delete it first.
 
-### 4. Create Git worktree + branch
+### 4. Create Git branch
 
 ```bash
-# From the main repo root (not another worktree)
-git worktree add ../<task-slug> -b <task-slug>
-cd ../<task-slug>
-```
-
-If the user prefers a branch without a worktree:
-```bash
+# From the main repo root
 git checkout -b <task-slug>
 ```
 
@@ -134,7 +119,7 @@ If Preflight is red, **stop** — route to `quick-fix` or `fix-bug`. Fix before 
 
 ### 5. Confirm readiness
 
-Report: `✓ Preflight green` + branch + worktree. Suggest next: `develop-tdd` or `execute-plan`.
+Report: `✓ Preflight green` + branch. Suggest next: `develop-tdd` or `execute-plan`.
 
 ## Handoff
 

@@ -2,7 +2,7 @@
 name: release-branch
 model: haiku
 metadata: {bigpowers-effort: standard}
-description: Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and clean up the worktree. Use when a feature is done and ready to ship, or when user says "release", "merge", or "open a PR".
+description: Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and delete the branch. Use when a feature is done and ready to ship, or when user says "release", "merge", or "open a PR".
 ---
 
 
@@ -11,22 +11,15 @@ description: Make the merge/PR/keep/discard decision for a feature branch, verif
 
 > **HARD GATE** — Do NOT merge or release if tests fail or if coverage gates are not met. If the branch is red, return to `develop-tdd` to fix regressions or add missing tests before proceeding.
 
-Finalize a completed feature branch: verify coverage gates, integrate onto `main`, and clean up the worktree.
+Finalize a completed feature branch: verify coverage gates, integrate onto `main`, and delete the branch.
 
 ## Additional modes
-- `--hotfix`: Cherry-pick to main + tag. Skip PR in solo.
+- `--hotfix`: Cherry-pick to main + tag.
 - `--squash-state`: Squash `chore(state):` commits before merge.
 
-## Integrate mode
+## Ship path — permanent team-pr
 
-Read `specs/state.yaml` key `workflow_mode` (`team-pr` | `solo-git`). Fall back to `profiles/solo-git.md`.
-
-| Mode | When | Ship path |
-|------|------|-----------|
-| **solo-local** | `workflow_mode: solo-git` | Auto: `scripts/land-branch.sh` if present, else fallback (Step 5) |
-| **team-pr** | `workflow_mode: team-pr` (default) | `gh pr create` → `bash scripts/merge-pr.sh <pr>` |
-
-If unsure, prefer **solo-local**.
+Always `gh pr create` → `gh pr merge --squash` (Step 6).
 
 ## Process
 
@@ -42,7 +35,7 @@ git log main...HEAD --format="%B" | grep -qiE 'co[- ]authored[- ]by' && echo "�
 ```
 
 - [ ] All tests pass, no type errors, no lint violations, all commits follow Conventional Commits
-- [ ] **NO `Co-authored-by` or `Co-Authored-By`** in any commit body — P1 rule (CONVENTIONS.md § Git Attribution). `land-branch.sh` blocks the merge if found.
+- [ ] **NO `Co-authored-by` or `Co-Authored-By`** in any commit body — P1 rule (CONVENTIONS.md § Git Attribution). The git hook blocks these.
 
 ### 2. Coverage check
 
@@ -66,18 +59,13 @@ git log main...HEAD --format="%B" | grep -qiE 'co[- ]authored[- ]by' && echo "�
 
 ### 4. Decision
 
-Options: **Release (solo-local)** / **Open PR** / **Keep branch** / **Discard**
+Options: **Release (open PR)** / **Keep branch** / **Discard**
 
 ### 5. Integrate
 
-Run `commit-message` first. Solo-local uses `land-branch.sh`; team-pr uses `gh pr create` / `gh pr merge` (Step 6).
+Run `commit-message` first, then create the PR (Step 6).
 
-```bash
-# Solo-local
-bash scripts/land-branch.sh <task-slug> "feat(scope): description"
-```
-
-### 6. Create PR (team-pr only)
+### 6. Create PR
 
 Create the pull request with a **literal provenance marker** in the body so agent-generated PRs are identifiable and do not rot silently:
 
@@ -127,7 +115,7 @@ bash scripts/wait-for-ci.sh --timeout 600 --interval 30
 
 ### 8. Clean up & return
 
-Prune worktree, delete branch, return to main. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
+Delete the branch, return to main. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
 
 Report: "Branch released."
 
