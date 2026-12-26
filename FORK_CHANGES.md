@@ -64,3 +64,38 @@ Upstream base for all current entries: `6facf0b1` (v2.96.11).
 - **Upstream PR:** strong candidate — the mechanism is Pi-native and
   per-skill; the pipeline + parser fixes are upstream bugs worth fixing
   there too.
+
+## FORK-004 — Strip CLAUDE.md references from visible skills
+
+Visible skills point at `AGENTS.md` instead of `CLAUDE.md`. `run-benchmark`
+hidden. 23 visible skills.
+
+## FORK-005 — Remove Jujutsu references from visible skills
+
+Git-only: `commit-message`, `kickoff-branch`, `release-branch`,
+`survey-context`.
+
+## FORK-006 — Strip epic/story provenance from visible skills
+
+`<!-- story: -->` tags and `eXXsYY` parentheticals removed from visible
+skills and supporting files.
+
+## FORK-007 — Permanent team-pr mode, branch-only kickoff
+
+`kickoff-branch` creates a plain branch (no worktree); `release-branch`
+always `gh pr create` → merge (no modes, no `land-branch.sh`).
+
+## FORK-008 — Clean automated/orchestration modes from visible skills
+
+Removed `--gate`/`--fast`/`--lightweight`/`--smoke`/`--cli`/`--hotfix`,
+`bug_cycle` state machines, subagent mandates; rewrote `survey-context`,
+`fix-bug`. Rebased onto upstream (40 commits) and regenerated renders.
+
+## FORK-009 — Hide commit-message skill, route review to release-branch
+
+`commit-message` hidden via `disable-model-invocation` (conventions
+moved to `CONVENTIONS.md`; still invocable via `/skill:commit-message`).
+`request-review` and `respond-review` now offer `release-branch`;
+`audit-code` handoff and `validate-fix` suggestion route to
+`release-branch`; `release-branch` Step 5 no longer runs
+`commit-message` first. 22 visible skills.
