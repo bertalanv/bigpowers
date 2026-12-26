@@ -100,6 +100,16 @@ moved to `CONVENTIONS.md`; still invocable via `/skill:commit-message`).
 `release-branch`; `release-branch` Step 5 no longer runs
 `commit-message` first. 22 visible skills.
 
+## FORK-010 — Sync with main before shipping (merge-first)
+
+`release-branch` Step 1.5 runs `scripts/sync-main.sh`: fetch, trial
+probe, rebase short branches (≤10 commits), merge story branches;
+bookkeeping-only conflicts (`specs/` ledgers) resolved mechanically
+by `scripts/lib/resolve-bookkeeping.py` (union / three-way narrative),
+code conflicts abort. Re-verify after sync. `kickoff-branch` stops
+on non-fast-forward pull. `git-integration.md` conflict section
+rewritten (merge-first, `--force-with-lease`, drop `merge --no-ff`).
+
 ## FORK-011 — Landing bookkeeping on the branch, before the PR
 
 `release-branch` Step 5.5: flip `execution-status`, release agent
