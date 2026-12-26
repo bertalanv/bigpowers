@@ -12,7 +12,7 @@ Dispatch fresh reviewer agents with clean contexts. Reviewers have no shared sta
 
 ## Target (argument)
 
-If an argument was passed after `/request-review` (e.g. `/request-review abc1234` or `/request-review HEAD~3..HEAD`), use it as the diff target when building the reviewer brief:
+If an argument was passed after `/skill:request-review` (e.g. `/skill:request-review abc1234` or `/skill:request-review HEAD~3..HEAD`), use it as the diff target when building the reviewer brief:
 
 ```bash
 git diff <arg>        # range: abc..def, HEAD~3..HEAD
@@ -56,7 +56,7 @@ Write a self-contained brief for each reviewer. Include:
 
 - What was built (feature description, not implementation)
 - Which files changed (the diff context)
-- What `specs/` artifacts are relevant (active `epics/eNN-*.yaml`, `requirements/SCOPE_LATEST.yaml`, `bugs/BUG-*.md`)
+- What `specs/` artifacts are relevant (active `epics/eNN-*.yaml`, `specs/product/SCOPE_LATEST.yaml`, `bugs/BUG-*.md`)
 - What CONVENTIONS.md requires
 - What the verify command is
 - What you're most uncertain about (where you want fresh eyes)
@@ -77,7 +77,7 @@ Santa Method still applies: each agent is blind; AND-gate uses Reviewer A + B sc
 
 ### 2b. Dispatch both reviewer agents (parallel)
 
-Use the Agent tool twice with completely fresh contexts. Each prompt must be self-contained — no references to "our conversation" or "what we discussed."
+Use the `subagent` tool (pi-subagents extension) twice with completely fresh contexts. Each prompt must be self-contained — no references to "our conversation" or "what we discussed."
 
 ```
 You are code reviewer [A|B]. Review the following code changes independently.
@@ -115,9 +115,9 @@ When reviewers return:
 
 ### 4. Hand off to respond-review
 
-Pass combined findings to `respond-review` to categorize and apply fixes. Increment iteration counter. Re-dispatch both reviewers until AND-gate passes or iteration 3 exhausted.
+Pass combined findings to `respond-review` to categorize and apply fixes. Increment iteration counter. Re-dispatch both reviewers until AND-gate passes or iteration 5 exhausted.
 
-Report to user: "Review round [N/3]. Reviewer A: [score], Reviewer B: [score]. AND-gate: [PASS|FAIL]."
+Report to user: "Review round [N/5]. Reviewer A: [score], Reviewer B: [score]. AND-gate: [PASS|FAIL]."
 
 ## Verify
 

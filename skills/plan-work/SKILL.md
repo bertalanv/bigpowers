@@ -32,16 +32,11 @@ If this plan touches an existing module, run `assess-impact` first to understand
 
 > **SLOPCHECK (HARD GATE)** — For every external package, tag it `[OK]`, `[SUS]`, or `[SLOP]`. `[SUS]`/`[SLOP]` require human approval before execution.
 
-## Invocation modes
-
-- Default: full plan with zoom-out mandate, impact assessment, slopcheck
-- `--fast`: Skip zoom-out and impact assessment. Use for tasks under 3 BCPs with no module interface changes.
-
 ## Process
 
 > **Timing:** `bash scripts/bp-timing.sh start plan-work` at invocation; `bash scripts/bp-timing.sh end plan-work` before handoff.
 
-1. **Explore** — Use `Explore` subagent to understand affected modules, existing test patterns, similar prior art, and dependencies.
+1. **Explore** — Search the codebase yourself: affected modules, callers, existing test patterns, similar prior art, and dependencies.
 
 2. **Draft steps** — Break implementation into the smallest possible steps where each step leaves the codebase working, has one observable outcome, and can be verified with a single command. Red-flag check: name any rationalization you caught before moving to step 3.
 
@@ -80,7 +75,7 @@ Print CRITICAL / HIGH / MED findings. **CRITICAL or HIGH blocks code generation*
 | **Validation** | Story marked done | All tasks `status: passing`; verify evidence in `specs/verifications/` |
 | **Reopen-don't-refile** | Regression on shipped story | Reopen existing story/bug — do not create duplicate capsule entries |
 
-After writing capsule tasks, suggest `kickoff-branch` (if not already on a feature branch) then `build-epic`, `execute-plan`, or `develop-tdd`.
+After writing capsule tasks, suggest `kickoff-branch` (if not already on a feature branch).
 
 ## Verify
 

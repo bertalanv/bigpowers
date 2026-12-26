@@ -6,7 +6,7 @@ description: >
   AI-powered security analysis of code changes — traces data flow, detects
   injection, auth bypass, secrets exposure, and unsafe deserialization across
   files. Use when reviewing pending changes, before release-branch, during
-  verify-work Phase 5, during build-epic Step 0 threat modeling, or when
+  verify-work Phase 5, or when
   the user says "security review" or "scan for vulns".
 ---
 
@@ -16,16 +16,6 @@ description: >
 > **HARD GATE** — Requires git context (branch with merge-base or diff). Never
 > writes files outside `specs/security/`. Findings below confidence 8/10 are
 > suppressed. Pre-flight: `git rev-parse HEAD >/dev/null 2>&1`
-
-## Parallel worktree mode
-
-When running alongside `audit-code`, use isolated worktrees so scans do not race on the same index:
-
-```bash
-bash scripts/lib/parallel-review-worktrees.sh security-review
-```
-
-Each check gets a detached worktree at `.bigpowers/worktrees/review-<name>/`; reports still write only under `specs/security/`.
 
 ## 5-phase scan
 
@@ -74,17 +64,11 @@ Formal rule for SQL injection classification:
 
 **Provenance test:** If the agent cannot prove the query string was authored entirely by the developer (no attacker-reachable interpolation), treat as vulnerable. Hardcoded SQL in migrations, seeds, and admin scripts is safe; anything reachable from HTTP/CLI/user input is not.
 
-## BCP Plus Integration
-
-This skill maps to **BCP Plus dimension 12 (Security & Compliance)**. When BCP Plus sizing is active, the threat model categories above correspond to sub-elements within dimension 12. The NFR Gate rule applies: standard-expectation items (e.g., "use HTTPS", "hash passwords") score 0 with a one-line rationale; only above-standard security requirements contribute to the dimension 12 count. See `docs/references/bcp-plus.md` for the full 13-dimension framework and NFR Gate pattern.
-
 ## Integration points
 
 | Skill | Touchpoint |
 |-------|------------|
-| `build-epic` | Step 0 — threat-model epic scope → `specs/security/epics/<id>/THREAT_MODEL.md` |
 | `plan-work` | `security:` field (none/low/medium/high) on story tasks |
-| `plan-release` | +2 WSJF risk boost for HIGH+ risk epics |
 | `audit-code` | Checklist: "diff scanned — no unaddressed HIGH findings" |
 | `request-review` | Inject threat model categories + false-positive rules into reviewer prompt |
 | `investigate-bug` | Security-impact assessment in RCA (NONE→CRITICAL) |
@@ -107,4 +91,4 @@ Each finding: **`File:Line` — Severity — Category**
 
 ## Verify
 
-→ verify: `test -d specs/security && test -f scripts/lib/parallel-review-worktrees.sh && bash scripts/verify-cwe-fixture-sync.sh >/dev/null && git rev-parse HEAD >/dev/null 2>&1`
+→ verify: `test -d specs/security && bash scripts/verify-cwe-fixture-sync.sh >/dev/null && git rev-parse HEAD >/dev/null 2>&1`

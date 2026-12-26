@@ -80,7 +80,7 @@ git branch --list <task-slug>
 git checkout -b <task-slug>
 ```
 
-### 4. Verify clean baseline
+### 5. Verify clean baseline
 
 > **HARD GATE:** Acquire story lock in `specs/agent-locks.yaml` before running tests.
 
@@ -92,7 +92,7 @@ import yaml,sys,datetime
 d=yaml.safe_load(open('$LOCK'))or{'locks':[]}
 for l in d['locks']:
   if l['story_id']=='$STORY':print(f'LOCKED by {l[\"locked_by\"]} at {l[\"locked_at\"]}');sys.exit(1)
-d['locks'].append({'story_id':'$STORY','locked_by':'agent: build-epic','locked_at':datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),'files_touched':[]})
+d['locks'].append({'story_id':'$STORY','locked_by':'agent: kickoff-branch','locked_at':datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),'files_touched':[]})
 yaml.dump(d,open('$LOCK','w'),default_flow_style=False)
 print(f'LOCK ACQUIRED: $STORY')
 "
@@ -117,9 +117,9 @@ npm run compliance && bash scripts/run-verification-gates.sh
 
 If Preflight is red, **stop** — route to `quick-fix` or `fix-bug`. Fix before kickoff continues.
 
-### 5. Confirm readiness
+### 6. Confirm readiness
 
-Report: `✓ Preflight green` + branch. Suggest next: `develop-tdd` or `execute-plan`.
+Report: `✓ Preflight green` + branch. Suggest next: `develop-tdd`.
 
 ## Handoff
 

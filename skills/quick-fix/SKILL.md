@@ -16,7 +16,7 @@ When a bug fix is purely data — an add-missing-key, a typo correction, a confi
 
 ## Discovered gate failures
 
-A **Preflight**, **golden suite**, or **baseline red** failure discovered during unrelated work is valid quick-fix entry when the root cause is a data-only gap (missing key, typo, stale config) — **no user-reported bug required**. If guardrails abort (logic change, >1 file, >5 lines), fall back to `fix-bug` instead of narrating and continuing.
+A **Preflight**, **golden suite**, or **baseline red** failure discovered during unrelated work is valid quick-fix entry when the root cause is a data-only gap (missing key, typo, stale config) — **no user-reported bug required**. If guardrails abort (logic change, >1 file, >5 lines), fall back to `investigate-bug` instead of narrating and continuing.
 
 ## Entry Criteria (ALL must be true)
 
@@ -53,17 +53,6 @@ quick-fix  →  branch, apply change, run one-line verify, commit with fix:
 release-branch  →  open PR and merge (existing skill)
 ```
 
-**Skipped skills (with justification):**
-
-| Skipped skill | Why skipped |
-|---------------|-------------|
-| `investigate-bug` | Root cause is obvious (data gap, not logic error) |
-| `diagnose-root` | No isolation needed — the data point is the root cause |
-| `develop-tdd` | No logic to test — single assertion proves correctness |
-| `kickoff-branch` | Branch created directly by quick-fix (`git checkout -b`) — no kickoff preflight/worktree ceremony for data-only change |
-
-> Justification is included in the `fix:` commit body so the audit trail is preserved.
-
 ## Process
 
 ### 1. Evaluate entry criteria
@@ -95,13 +84,6 @@ grep -q "Bosnia" src/flags.js && echo "FIX VERIFIED" || echo "FIX FAILED"
 ```bash
 git add <file>
 git commit -m "fix(<scope>): <description>"
-git commit --amend -m "fix(<scope>): <description>
-
-Skipped skills (justified for data-only change):
-- investigate-bug: root cause is a data gap, not a logic error
-- diagnose-root: the missing data point is the root cause
-- develop-tdd: single assertion proves correctness
-- kickoff-branch: branch created directly (git checkout -b), no preflight/worktree ceremony for data-only change"
 ```
 
 ### 6. Release
@@ -119,6 +101,6 @@ And no logic depends on the missing entry (purely a data gap)
 When the agent invokes quick-fix
 Then the missing entry is added to the dictionary
 And a one-line verify confirms the key exists: grep -q "Bosnia" src/flags.js
-And a fix: commit is created with the skipped-skills rationale in the body
+And a fix: commit is created
 And the change is ready for release-branch
 ```

@@ -13,10 +13,6 @@ description: Make the merge/PR/keep/discard decision for a feature branch, verif
 
 Finalize a completed feature branch: verify coverage gates, integrate onto `main`, and delete the branch.
 
-## Additional modes
-- `--hotfix`: Cherry-pick to main + tag.
-- `--squash-state`: Squash `chore(state):` commits before merge.
-
 ## Ship path — permanent team-pr
 
 Always `gh pr create` → `gh pr merge --squash` (Step 6).
@@ -49,7 +45,7 @@ git log main...HEAD --format="%B" | grep -qiE 'co[- ]authored[- ]by' && echo "�
 
 - [ ] Run `bash scripts/lib/assert-epic-gate.sh release` (asserts `specs/AUDIT_LATEST.md` passed; blocks release on failure).
 - [ ] No unresolved HIGH security findings with confidence ≥ 8 (or documented in `specs/security/EXCEPTIONS.md`).
-- [ ] Run `gate-trace`. FAIL blocks merge; CONCERNS requires explicit override in `specs/state.yaml`. WAIVED if no matrix available.
+- [ ] Invoke the `gate-trace` skill. FAIL blocks merge; CONCERNS requires explicit override in `specs/state.yaml`. WAIVED if no matrix available.
 
 > **Adversarial refute framing:** The final pre-merge check is **refute, not rubber-stamp**. Before declaring ready, actively try to disprove traceability completeness — missing story tags, absent verify evidence, stale security review. Only proceed when refutation fails.
 
@@ -113,9 +109,9 @@ bash scripts/wait-for-ci.sh --timeout 600 --interval 30
 - [ ] CI passes; `release.ci_verified: true` in state.yaml
 - On failure: `handoff.next_skill = fix-bug`
 
-### 8. Clean up & return
+### 8. Return to main
 
-Delete the branch, return to main. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
+`gh pr merge --squash --delete-branch` (Step 6) already deletes the branch. Return to `main`. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
 
 Report: "Branch released."
 

@@ -14,8 +14,6 @@ Read the project's current state and give a phase map + next-skill recommendatio
 
 > **HARD GATE** — Read specs/ files before suggesting next steps. If state.yaml is stale or contradicts the codebase, request clarification rather than assuming intent.
 
-Orchestrate-project 6 phases: Phase 1 Discover - Phase 2 Elaborate - Phase 3 Plan - Phase 4 Build - Phase 5 Verify - Phase 6 Release
-
 ## Process
 
 > **Timing:** `bash scripts/bp-timing.sh start survey-context` at invocation; `bash scripts/bp-timing.sh end survey-context` before handoff.
@@ -34,12 +32,12 @@ specs/
 ├── release-plan.yaml           → target version, WSJF epic index
 ├── execution-status.yaml       → flat story/epic status
 ├── planning-status.yaml        → discover-phase checklist (optional)
-├── requirements/
+├── product/
 │   ├── VISION_LATEST.yaml
 │   ├── SCOPE_LATEST.yaml
 │   └── GLOSSARY_LATEST.yaml
-├── plans/                      → TECH_STACK, TEST_PLAN, etc.
-├── epics/                      → eNN shards (flat yaml or eNN/stories/)
+├── tech-architecture/            → tech-stack.md, TEST_PLAN, etc.
+├── epics/                      → eNN-slug/ capsule dirs (epic.yaml + eNNsYY-tasks.yaml)
 └── bugs/                       → BUG-*.md + registry.yaml
 ```
 
@@ -61,40 +59,36 @@ git status --short; git log --oneline -5; git branch --show-current
 
 ### 5. Map the lifecycle phase
 
-Based on what you've found, identify which PMBOK phase this project is currently in:
+Based on what you've found, identify which phase this project is currently in. Detect the phase from what exists on disk and from git state — treat `specs/state.yaml` as one signal to cross-check, not the source of truth:
 
 | Phase | Signals |
 |-------|---------|
-| **Discover** | No `requirements/SCOPE_LATEST.yaml` yet, or only rough notes |
-| **Design** | SCOPE exists but no `release-plan.yaml` |
-| **Plan** | `release-plan.yaml` exists; on `main`/`master` branch |
-| **Initiate** | On a feature branch; no code changes yet |
-| **Execute** | `state.yaml` `active_flow: build_epic`; epic capsule in progress |
-| **Verify** | Implementation done; run `verify-work` or `run-evals` |
-| **Bug** | `state.yaml` `active_flow: fix_bug` or open `specs/bugs/BUG-*.md` |
-| **Review** | All code written; no PR yet |
-| **Integrate** | PR open; tests passing |
-| **Sustain** | Ongoing; no active task |
+| **Scope** | No `specs/product/SCOPE_LATEST.yaml` yet |
+| **Plan** | SCOPE + `specs/release-plan.yaml` exist; on `main`/`master` |
+| **Build** | On a feature branch with code changes |
+| **Verify** | Changes complete; `verify-work` not yet run (no fresh evidence in `specs/verifications/`) |
+| **Review** | Verified; PR open, tests passing |
 
-Prefer `specs/state.yaml` `active_flow` and `handoff.next_skill` when present.
+**Bug overlay** (not a phase — can co-exist with any phase): open `specs/bugs/BUG-*.md` with no active fix branch. Flag it alongside the phase above.
 
 ### 6. Suggest next skill
 
 Based on the phase and state, recommend the most useful next step:
 
-- **If in Plan/Bug phase and on `main`**: Suggest `kickoff-branch` next.
-- **If in Initiate phase**: Suggest `develop-tdd` or `execute-plan` or `ship-epic`.
-- **If in Execute phase**: Suggest `ship-epic` (resume) or `develop-tdd` for `active_story_id`.
-- **If in Verify phase**: Suggest `verify-work` (UAT) or `run-evals`.
+- **If in Scope phase**: Suggest `scope-work` next.
+- **If in Plan phase and on `main`**: Suggest `kickoff-branch` next.
+- **If in Build phase**: Suggest `develop-tdd` for the active story.
+- **If in Verify phase**: Suggest `verify-work` (UAT).
+- **If a Bug overlay is present**: Suggest `investigate-bug` next.
 
 Example:
 ```
-Phase: Execute
-Active branch: feat/e02-verify (state.yaml matches)
+Phase: Build
+Active branch: feat/e02-verify
 release-plan.yaml: v3.0.0, 10 epics
 active_epic_id: e02
 
-Suggested next: ship-epic (resume e02s01 at develop-tdd)
+Suggested next: develop-tdd (active story e02s01)
 ```
 
 Be specific — name the exact skill and why. If multiple options exist, list them in priority order.
@@ -110,10 +104,6 @@ If something looks wrong:
 
 Report blockers first, before recommendations.
 
-### 8. Record story start timestamp
-
-At story start, write `metrics.story_start` with the current ISO 8601 timestamp to `specs/state.yaml` as an **informational progress marker only** — not a measurement input. Cycle-time metrics are now derived from git commit history via `scripts/record-cycle-time.sh` (see `skills/release-branch/REFERENCE.md` §Cycle-time recording).
-
 ## Utility outputs
 
 ### list-epics (absorbed)
@@ -123,10 +113,5 @@ Loop through all `specs/epics/*/epic.yaml` files and print a summary of story co
 ### check-gates (absorbed)
 
 Print `active_flow`, validate YAML, then show `git status`. Use before handoffs or context transitions.
-
-## Handoff
-
-Gate: READY -> next: plan-work
-Writes: state.yaml handoff.next_skill = plan-work
 
 

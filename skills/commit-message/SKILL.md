@@ -7,13 +7,8 @@ description: Reviews working-tree changes, then drafts a Conventional Commits ti
 
 
 # Commit Message
-> **HARD GATE** — **HARD GATE** — Commits must follow Conventional Commits spec (type(scope): description). Do NOT use vague messages like 'fix' or 'updates.' The message must explain the 'why,' not the 'what.'
+> **HARD GATE** — Commits must follow Conventional Commits spec (type(scope): description). Do NOT use vague messages like 'fix' or 'updates.' The message must explain the 'why,' not the 'what.'
 
-
-## Modes
-
-- Default: standard Conventional Commits message
-- --fix-type: Forces type=fix. Use when commit type is unambiguous.
 
 ## What "last chat" means
 
@@ -28,8 +23,7 @@ description: Reviews working-tree changes, then drafts a Conventional Commits ti
 3. **Classify for semantic release** — `fix` → patch, `feat` → minor, **breaking** → major.
 4. **Write the message** — `type(optional-scope)!: description` (see [REFERENCE.md](REFERENCE.md#message-format)). Use `!` or a `BREAKING CHANGE:` footer when behavior contracts change.
 5. **Note defensive-code categories touched** — from CONVENTIONS.md: Rate limit | Retry with backoff | Circuit breaker | Timeout | Graceful degradation
-6. **Note fix-ratio contribution** — Each `fix:` commit counts toward `metrics.commit_ratio.fix` in `specs/state.yaml`. After `release-branch`, `session-state` recalculates the ratio automatically. A high fix rate (>30%) triggers a deploy + smoke-test suggestion.
-7. **Deliver** — Output:
+6. **Deliver** — Output:
    - Proposed **full commit message** (title + optional body + footers).
    - **Release bump** this commit would drive: `patch` | `minor` | `major` | `none`.
    - Optional native command: `git commit -m`. Never omit `-m` or run destructive commands unless asked.

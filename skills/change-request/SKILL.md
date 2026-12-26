@@ -21,7 +21,7 @@ Intake a new requirement mid-flight without disrupting work in progress.
 1. **Capture**: What is the change? What problem does it solve?
 2. **Locate**: Which existing stories in `specs/epics/` does it affect or replace?
 3. **Draft**: Add story + `tasks[]` with Gherkin-style AC in epic YAML (each task has `verify`). Tag requirement deltas: `ADDED` / `MODIFIED` / `REMOVED` / `RENAMED` with before/after for non-`ADDED` changes.
-4. **Place**: Append story under existing epic capsule, or create `specs/epics/eNN-slug.yaml` and register in `release-plan.yaml` `epics[]`.
+4. **Place**: Append story under existing epic capsule, or create `specs/epics/eNN-slug/epic.yaml` and register in `release-plan.yaml` `epics[]`. Confirm placement with the user before writing files.
 5. **Score**: Compute WSJF; note if it outranks in-progress work.
 
 → verify: `grep -c 'stories:' specs/epics/*/epic.yaml`
@@ -54,4 +54,4 @@ If the user's request is in natural language and does not match the structured f
 
 ## After either mode
 
-Run `bash scripts/sync-status-from-epics.sh`. Suggest `plan-work` or `build-epic` for the top-ranked unstarted story.
+Run `bash scripts/sync-status-from-epics.sh`. Suggest `plan-work` for the top-ranked unstarted story.
