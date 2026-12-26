@@ -99,3 +99,12 @@ moved to `CONVENTIONS.md`; still invocable via `/skill:commit-message`).
 `audit-code` handoff and `validate-fix` suggestion route to
 `release-branch`; `release-branch` Step 5 no longer runs
 `commit-message` first. 22 visible skills.
+
+## FORK-011 — Landing bookkeeping on the branch, before the PR
+
+`release-branch` Step 5.5: flip `execution-status`, release agent
+lock, update `state.yaml` handoff, record cycle time — one
+`chore(state)` commit on the feature branch. Eliminates the
+post-merge spec-only PR ritual (88 in ebilling, median 4.1 min after
+merge). `lead_time_minutes` now measures first-commit → PR creation
+(accepted approximation).
