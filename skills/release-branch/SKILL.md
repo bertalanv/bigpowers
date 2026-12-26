@@ -15,7 +15,7 @@ Finalize a completed feature branch: verify coverage gates, integrate onto `main
 
 ## Ship path — permanent team-pr
 
-Always `gh pr create` → `gh pr merge --squash` (Step 6).
+Always `gh pr create` → `bash scripts/merge-pr.sh <pr-number>` (Step 6).
 
 ## Process
 
@@ -111,7 +111,7 @@ bash scripts/wait-for-ci.sh --timeout 600 --interval 30
 
 ### 8. Return to main
 
-`gh pr merge --squash --delete-branch` (Step 6) already deletes the branch. Return to `main`. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
+`bash scripts/merge-pr.sh` (Step 6) merges and deletes the branch. Return to `main`. Cycle-time: see [REFERENCE.md](REFERENCE.md#cycle-time).
 
 Report: "Branch released."
 
