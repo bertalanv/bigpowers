@@ -61,6 +61,22 @@ Options: **Release (open PR)** / **Keep branch** / **Discard**
 
 Create the PR (Step 6).
 
+### 5.5 Landing bookkeeping (on the branch, before the PR)
+
+Do the post-landing bookkeeping **here, on the feature branch**, so it rides
+in the same PR — never as a separate post-merge spec PR:
+
+1. Flip the story row to `done` in `specs/execution-status.yaml`.
+2. Release the agent lock in `specs/agent-locks.yaml`.
+3. Update `specs/state.yaml` handoff (`next_skill`, gate, story id).
+4. Record cycle time on the branch (see [REFERENCE.md](REFERENCE.md#cycle-time-recording)).
+5. Commit as one `chore(state): <story-id> release record` commit.
+
+> **Note:** `lead_time_minutes` is measured first-commit → PR creation
+> (`--merged-at` defaults to now), not first-commit → merge. The error is
+> the PR review window (minutes) against multi-hour lead times — accepted
+> in exchange for a single PR.
+
 ### 6. Create PR
 
 Create the pull request with a **literal provenance marker** in the body so agent-generated PRs are identifiable and do not rot silently:

@@ -53,8 +53,10 @@ git branch -d <branch-name>
 
 ## Cycle-time recording
 
-After landing the branch, record delivery metrics using the git-derived,
-additive script (replaces hand-arithmetic):
+On the feature branch, **before creating the PR** (release-branch Step 5.5),
+record delivery metrics using the git-derived, additive script (replaces
+hand-arithmetic). The row rides in the same PR as the code — never as a
+separate post-merge spec PR.
 
 ```bash
 bash scripts/record-cycle-time.sh append \
