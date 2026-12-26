@@ -133,8 +133,8 @@ Re-run the audit after the final commit before release.
 
 ## Handoff
 
-Gate: READY -> next: commit-message
-Writes: state.yaml handoff.next_skill = commit-message
+Gate: READY -> next: release-branch
+Writes: state.yaml handoff.next_skill = release-branch
 
 ---
 

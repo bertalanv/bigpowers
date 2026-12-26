@@ -118,6 +118,8 @@ Pass combined findings to `respond-review` to categorize and apply fixes. Increm
 
 Report to user: "Review round [N/5]. Reviewer A: [score], Reviewer B: [score]. AND-gate: [PASS|FAIL]."
 
+**Next skill:** when the AND-gate passes, the next step is `release-branch` (via `respond-review` to apply any should-fix findings first).
+
 ## Verify
 
 → verify: `test -f scripts/lib/parallel-review-worktrees.sh && test -f skills/request-review/SKILL.md`

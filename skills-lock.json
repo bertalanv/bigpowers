@@ -13,7 +13,7 @@
     },
     "audit-code": {
       "description": "Self-review checklist for the coding agent to run before dispatching a reviewer. Checks CONVENTIONS.md compliance, Boy Scout Rule, test coverage, types, and SOLID. Produces a pass/fail checklist. Use before request-review, before committing, or when user asks for a code quality check.",
-      "sha256": "5542be97eb865e41",
+      "sha256": "d8dd6f2c3fb5dc9d",
       "path": "skills/audit-code/SKILL.md"
     },
     "audit-plan": {
@@ -33,7 +33,7 @@
     },
     "commit-message": {
       "description": "Reviews working-tree changes, then drafts a Conventional Commits title/body and states the semantic-release version bump a single such commit would imply. Also notes which defensive-code categories were touched. Use when the user wants to commit recent work, prepare a Conventional Commits message, or asks for semantic-release / semver-consistent messaging before git commit.",
-      "sha256": "5e2b151e22e8defe",
+      "sha256": "c46b7558dbef4712",
       "path": "skills/commit-message/SKILL.md"
     },
     "compose-workflow": {
@@ -248,12 +248,12 @@
     },
     "release-branch": {
       "description": "Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and delete the branch. Use when a feature is done and ready to ship, or when user says \"release\", \"merge\", or \"open a PR\".",
-      "sha256": "8cba849df137a198",
+      "sha256": "935cbd24b6ec7a6c",
       "path": "skills/release-branch/SKILL.md"
     },
     "request-review": {
       "description": "Dispatch a fresh reviewer agent with a clean context to critique the code after audit-code passes. The reviewer has no shared state with the coding agent and gives a genuine second opinion. Use after audit-code passes, before committing, or when user wants an independent code review.",
-      "sha256": "32116f02c6c02edb",
+      "sha256": "1653c3d4b5d1f0aa",
       "path": "skills/request-review/SKILL.md"
     },
     "research-first": {
@@ -268,7 +268,7 @@
     },
     "respond-review": {
       "description": "Act on a reviewer agent's feedback systematically — categorize findings, apply fixes, verify tests still pass. Use after request-review returns a report, or when user wants to work through code review findings.",
-      "sha256": "b83c632ab8119a7e",
+      "sha256": "59d891e1e74e692c",
       "path": "skills/respond-review/SKILL.md"
     },
     "run-benchmark": {
@@ -373,7 +373,7 @@
     },
     "validate-fix": {
       "description": "Prove a fix works before declaring done — re-run the failing test, run the full suite, typecheck, lint, and harden against recurrence. Use after implementing a bug fix, when user says \"is this fixed?\", or before closing an investigation.",
-      "sha256": "cf0cc5453c3b55c7",
+      "sha256": "2cdd4927794a50b9",
       "path": "skills/validate-fix/SKILL.md"
     },
     "verify-work": {

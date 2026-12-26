@@ -68,4 +68,4 @@ Skipped (consider): #5 — agreed with user to defer
 All tests pass.
 ```
 
-If the review round passed (AND-gate PASS), suggest `commit-message`. If it failed, fix the must-fix findings and re-dispatch reviewers via `request-review`.
+If the review round passed (AND-gate PASS), suggest `release-branch`. If it failed, fix the must-fix findings and re-dispatch reviewers via `request-review`.

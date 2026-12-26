@@ -55,7 +55,7 @@ Options: **Release (open PR)** / **Keep branch** / **Discard**
 
 ### 5. Integrate
 
-Run `commit-message` first, then create the PR (Step 6).
+Create the PR (Step 6).
 
 ### 6. Create PR
 

@@ -106,7 +106,7 @@ Mechanical verification (tests passing) is only half the fix. You must prove **b
 - **Never mark the task done if any test is still failing**
 - **The verify command from specs/bugs/BUG-*.md or the active epic task `verify` field must pass**
 
-Suggest next skill: `audit-code` → `commit-message`.
+Suggest next skill: `audit-code` → `release-branch`.
 
 ## Verify
 
