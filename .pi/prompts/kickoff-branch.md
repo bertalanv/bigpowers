@@ -27,6 +27,8 @@ DEFAULT=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed 's@^refs/r
 
 git checkout "$DEFAULT"
 git pull --ff-only origin "$DEFAULT"   # skip if no remote
+# If --ff-only fails, origin/$DEFAULT has moved in a way that cannot
+# fast-forward (diverged history). Stop and fix — never force-pull.
 git status                             # working tree MUST be clean
 git log --oneline -5
 ```

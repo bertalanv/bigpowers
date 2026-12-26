@@ -183,7 +183,7 @@
     },
     "kickoff-branch": {
       "description": "Create an isolated Git branch, then verify a clean test baseline before code. Use when starting a feature or task.",
-      "sha256": "6613c6676b977aba",
+      "sha256": "c464942aa536f8e6",
       "path": "skills/kickoff-branch/SKILL.md"
     },
     "maintain-wiki": {
@@ -248,7 +248,7 @@
     },
     "release-branch": {
       "description": "Make the merge/PR/keep/discard decision for a feature branch, verify coverage gates, create the PR with gh, and delete the branch. Use when a feature is done and ready to ship, or when user says \"release\", \"merge\", or \"open a PR\".",
-      "sha256": "c7c7a937bd6600cb",
+      "sha256": "3187ed6d1c40a074",
       "path": "skills/release-branch/SKILL.md"
     },
     "request-review": {

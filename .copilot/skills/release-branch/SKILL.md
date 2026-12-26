@@ -18,6 +18,22 @@ Always `gh pr create` → `bash scripts/merge-pr.sh <pr-number>` (Step 6).
 
 > **Timing:** `bash scripts/bp-timing.sh start release-branch` at invocation; `bash scripts/bp-timing.sh end release-branch` before handoff.
 
+### 1.5 Sync with main
+
+> **HARD GATE** — Do NOT verify or ship a branch that is behind `origin/main`.
+
+```bash
+bash scripts/sync-main.sh
+```
+
+- Not behind → proceed. ≤10 commits → rebase (push with `--force-with-lease`).
+  Story branches → merge (trial probe lists conflicts first).
+- Bookkeeping-only conflicts (`specs/` ledgers) are resolved mechanically
+  by the script. Code conflicts → it aborts; resolve by judgment, then
+  re-run the script.
+- After any sync, **re-run Step 1 verification** — a clean sync is not
+  proof the code works on the new base.
+
 ### 1. Final verification
 
 ```bash
