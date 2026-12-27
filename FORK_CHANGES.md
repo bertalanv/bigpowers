@@ -118,21 +118,3 @@ lock, update `state.yaml` handoff, record cycle time — one
 post-merge spec-only PR ritual (88 in ebilling, median 4.1 min after
 merge). `lead_time_minutes` now measures first-commit → PR creation
 (accepted approximation).
-
-## FORK-012 — Client-repo merge gate: wrapper + local preflight (pi-berszi)
-
-Client-repo adaptation, not a fork-code change: pi-berszi consumes this
-fork as a git dependency (`node_modules/bigpowers`), so it has no
-`scripts/` at its root and upstream's `bash scripts/merge-pr.sh` hint
-does not resolve there. pi-berszi therefore ships `scripts/merge-pr.sh`
-as a thin wrapper delegating to the installed
-`node_modules/bigpowers/scripts/merge-pr.sh`, plus its own
-`specs/risk-paths.yaml` and `scripts/local-preflight.sh` (fresh worktree
-of one commit, `npm ci` + tests + typecheck, result posted as a
-`local-preflight` commit status via `gh api` — no GitHub Actions, paid
-credits). The classifier still reads the policy from the base branch;
-release work (extensions, package files, gate scripts) is medium,
-`.github/**` and the policy file itself are high. Landed in pi-berszi
-PRs #50 (policy + preflight) and #51 (wrapper). Recorded here so the
-client-repo pattern is tracked across upstream rebases; re-verify the
-wrapper target still exists after every bigpowers sync.
