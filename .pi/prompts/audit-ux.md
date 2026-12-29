@@ -12,7 +12,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 > **HARD GATE** — Run nothing before the owner approves the UX plan. The plan carries scope, persona, safety and budgets.
 >
-> **HARD GATE** — Walk as a defined persona. No `specs/product/PERSONAS.yaml` with 1 to 3 personas means stop and draft one.
+> **HARD GATE** — Run setup first. No `setup: done` marker in `ui-review.yaml` means stop and run [references/SETUP.md](references/SETUP.md).
 >
 > **HARD GATE** — Scripts NEVER press an outbound or never-trigger control. The agent walks each outbound flow once, on test systems.
 >
@@ -29,7 +29,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 | Item | Where |
 |---|---|
 | Config | `ux:` section of `specs/tech-architecture/ui-review.yaml`, from [templates/ui-review.yaml](templates/ui-review.yaml) |
-| Personas | `specs/product/PERSONAS.yaml`, from [templates/personas.yaml](templates/personas.yaml) |
+| Personas | `specs/product/PERSONAS.yaml`, created by [references/SETUP.md](references/SETUP.md) |
 | Decisions log | `specs/product/ux-decisions.md`, from [templates/ux-decisions.md](templates/ux-decisions.md) |
 | Method and rules | [references/WALK-METHOD.md](references/WALK-METHOD.md), [references/UX-RULES.md](references/UX-RULES.md), [references/UX-PATTERNS.md](references/UX-PATTERNS.md); credits in [references/SOURCES.md](references/SOURCES.md) |
 | Tools | `<skill-dir>/scripts/walk.mjs` (the agent's driver), `<skill-dir>/scripts/replay.mjs` (machine passes) |
@@ -49,9 +49,9 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 2. List the changed screens and flows. Map each to a route.
 3. Nothing a user does changed (copy or style only): write the report with `verdict: waived`, hand off to audit-ui.
 
-### 1. Bootstrap and readiness
+### 1. Setup gate and readiness
 
-1. Create missing setup per REFERENCE § 2: the `ux:` config, personas, the decisions log. Draft from repo evidence.
+1. Check the `setup` marker in `ui-review.yaml`. Missing or pending means stop and run [references/SETUP.md](references/SETUP.md). Do not draft personas or config here.
 2. Run the readiness check of REFERENCE § 3. A failure stops the run. Report it with its remedy.
 
 ### 2. Plan
@@ -121,7 +121,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 | "I will walk a few more steps past the budget." | Stop at the cap. Report what is left and ask. |
 | "This proposal is obviously good." | Without walk evidence it goes under ideas, unranked. |
 | "Seeding 300 records in the dev database is quicker." | Use the scratch tenants only. Reset them after the run. |
-| "The persona is obvious; skip the file." | Draft it, get approval, write it. Every judgment cites it. |
+| "Setup is missing; draft it in the plan." | Run SETUP.md. The plan gate covers the story, not repo setup. |
 
 ## Handoff
 
@@ -158,21 +158,20 @@ audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads
 | `ux.budget` | `agent_steps` (60), `machine_minutes` (15), `light_steps` (20) |
 | `ux.api` | Path prefix of the app's own API calls; default `/api/` |
 | `ux.artifacts_dir` | Gitignored folder for recordings, traces and screenshots |
+| `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
+| `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
 
 Seed commands take `{n}`, `{values}` and `{status}`. An empty placeholder means "not given". `fixtures/app/ctl.mjs` shows the shape a repo seeder offers.
 
-## 2. Bootstrap (first run)
+## 2. Setup gate
 
-The first run creates what is missing, then shows it with the plan for one approval.
+Repo setup is one-time work, separate from a story. [references/SETUP.md](references/SETUP.md)
+holds the checklist: the discovered config, the personas, the sign-in commands,
+the `ux:` specifics and the readiness proof. It ends by writing `setup: done`
+into `ui-review.yaml`.
 
-| Missing | Draft from | Write to |
-|---|---|---|
-| `ux:` config | Run `discover-ui-review.mjs`; it fills `render` and the ux defaults from repo evidence | `ui-review.yaml` |
-| Personas | Product documents (scope, vision, persona notes), roles in the code | `PERSONAS.yaml`, 1 to 3 personas |
-| Decisions log | The template | `ux-decisions.md` |
-| Glossary path | `specs/product/GLOSSARY*` | `ux.glossary` |
-
-- NEVER write a persona the owner has not approved.
+- Missing or pending marker: stop. Point the owner to SETUP.md. Do not draft personas or config here.
+- Setup owns the first run. The plan gate in SKILL.md § 2 covers the story only.
 - A missing seeder stays missing. Plan its passes as not covered. Offer the seeder as a separate story through change-request.
 
 ## 3. Readiness check

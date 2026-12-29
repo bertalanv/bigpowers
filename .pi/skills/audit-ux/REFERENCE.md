@@ -22,21 +22,20 @@ audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads
 | `ux.budget` | `agent_steps` (60), `machine_minutes` (15), `light_steps` (20) |
 | `ux.api` | Path prefix of the app's own API calls; default `/api/` |
 | `ux.artifacts_dir` | Gitignored folder for recordings, traces and screenshots |
+| `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
+| `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
 
 Seed commands take `{n}`, `{values}` and `{status}`. An empty placeholder means "not given". `fixtures/app/ctl.mjs` shows the shape a repo seeder offers.
 
-## 2. Bootstrap (first run)
+## 2. Setup gate
 
-The first run creates what is missing, then shows it with the plan for one approval.
+Repo setup is one-time work, separate from a story. [references/SETUP.md](references/SETUP.md)
+holds the checklist: the discovered config, the personas, the sign-in commands,
+the `ux:` specifics and the readiness proof. It ends by writing `setup: done`
+into `ui-review.yaml`.
 
-| Missing | Draft from | Write to |
-|---|---|---|
-| `ux:` config | Run `discover-ui-review.mjs`; it fills `render` and the ux defaults from repo evidence | `ui-review.yaml` |
-| Personas | Product documents (scope, vision, persona notes), roles in the code | `PERSONAS.yaml`, 1 to 3 personas |
-| Decisions log | The template | `ux-decisions.md` |
-| Glossary path | `specs/product/GLOSSARY*` | `ux.glossary` |
-
-- NEVER write a persona the owner has not approved.
+- Missing or pending marker: stop. Point the owner to SETUP.md. Do not draft personas or config here.
+- Setup owns the first run. The plan gate in SKILL.md § 2 covers the story only.
 - A missing seeder stays missing. Plan its passes as not covered. Offer the seeder as a separate story through change-request.
 
 ## 3. Readiness check

@@ -15,11 +15,17 @@ Feature: audit-ux walks and stress-tests the screens a story built
     Then it presents the plan with its budgets, persona, safety and not-covered list
     And it starts no driver, seed or replay until the owner approves
 
-  Scenario: Missing personas stop the plan
-    Given specs/product/PERSONAS.yaml does not exist
-    When audit-ux prepares the plan
-    Then it drafts 1 to 3 personas from the product documents and the roles in the code
-    And it writes the file only after the owner approves the draft
+  Scenario: Missing setup stops the story audit
+    Given ui-review.yaml has no setup marker
+    When audit-ux runs on a story
+    Then it stops and points to references/SETUP.md
+    And it drafts no personas, config or sign-in commands
+
+  Scenario: Setup creates the repo groundwork once
+    Given a repo with no ui-review.yaml and no PERSONAS.yaml
+    When the owner runs the setup checklist in references/SETUP.md
+    Then the config, 1 to 3 approved personas and the decisions log exist
+    And the readiness proof passes and the file says "status: done" 
 
   Scenario: A broken setup stops before the plan
     Given the seed command fails on the scratch tenant
