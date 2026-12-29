@@ -118,6 +118,7 @@ Not covered   <item>: <reason>
 - Record every action through the driver. The recording feeds the machine passes and the verify-work UAT script.
 - Walk each outbound flow once, for real, against the test system. Watch the status sequence it shows, for example queued, sent, accepted.
 - Note each proposal trigger at the step where it shows, with its XP ID.
+- When a form opens, record its place (route or inline), field count, grouping and focus landing. Check X-FORM-10, X-FORM-11 and X-FORM-12 there.
 
 The questions follow the cognitive walkthrough (NNG-CW).
 

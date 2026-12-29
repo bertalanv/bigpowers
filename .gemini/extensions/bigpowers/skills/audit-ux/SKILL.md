@@ -63,7 +63,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 3. List unhappy samples from the three sources (WALK-METHOD § Unhappy paths).
 4. List machine passes with case counts. Mark each pass that lacks config as not covered.
 5. Total both budgets. Over a cap, list ranked cuts.
-6. Write the plan file. Present it with any bootstrap drafts. Wait for one approval.
+6. Write the plan file. Present it. Wait for one approval.
 
 ### 3. Walk
 
