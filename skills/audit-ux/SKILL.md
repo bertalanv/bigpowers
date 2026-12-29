@@ -57,10 +57,10 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 ### 2. Plan
 
-1. Propose a depth: full, light or waived (WALK-METHOD § Depth). Pick one primary persona.
+1. Propose a depth: full, delta or waived (WALK-METHOD § Depth). Pick one primary persona.
 2. List happy paths from the acceptance criteria and the persona's top tasks.
 3. List unhappy samples from the three sources (WALK-METHOD § Unhappy paths).
-4. List machine passes with case counts. Mark each pass that lacks config as not covered.
+4. List machine passes with case counts. A delta lists only new elements and open items on the screen. Mark each pass that lacks config as not covered.
 5. Total both budgets. Over a cap, list ranked cuts.
 6. Write the plan file. Present it. Wait for one approval.
 

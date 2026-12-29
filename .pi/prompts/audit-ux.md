@@ -56,10 +56,10 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 ### 2. Plan
 
-1. Propose a depth: full, light or waived (WALK-METHOD § Depth). Pick one primary persona.
+1. Propose a depth: full, delta or waived (WALK-METHOD § Depth). Pick one primary persona.
 2. List happy paths from the acceptance criteria and the persona's top tasks.
 3. List unhappy samples from the three sources (WALK-METHOD § Unhappy paths).
-4. List machine passes with case counts. Mark each pass that lacks config as not covered.
+4. List machine passes with case counts. A delta lists only new elements and open items on the screen. Mark each pass that lacks config as not covered.
 5. Total both budgets. Over a cap, list ranked cuts.
 6. Write the plan file. Present it. Wait for one approval.
 
@@ -156,7 +156,7 @@ audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads
 | `ux.log` | Command that prints the server log; `{since}` takes the run start time |
 | `ux.siblings` | New route to an existing route of the same kind |
 | `ux.fields` | Per field label: `class`, `fresh`, `reset`, `limit`, `expect` overrides |
-| `ux.budget` | `agent_steps` (60), `machine_minutes` (30), `light_steps` (20) |
+| `ux.budget` | `agent_steps` (60), `machine_minutes` (30), `delta_steps` (20), `delta_minutes` (10) |
 | `ux.api` | Path prefix of the app's own API calls; default `/api/` |
 | `ux.artifacts_dir` | Gitignored folder for recordings, traces and screenshots |
 | `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
@@ -192,7 +192,7 @@ Write `specs/verifications/<story>-ux-plan.md` from the template in WALK-METHOD 
 
 ```yaml
 story: eNNsYY
-depth: full | light | waived
+depth: full | delta | waived
 persona: P1
 budget: { agent_steps: 60, machine_minutes: 30 }
 status: proposed | approved
@@ -261,7 +261,7 @@ node <skill-dir>/scripts/replay.mjs --recording <dir>/recording.jsonl --plan <di
 
 Passes run in the order of `PASSES` in `scripts/lib/plan.mjs`. `log` brackets the run. At the minute cap, the remaining passes report `cut`.
 
-Check in every 5 minutes while the run is live. Confirm three things: the process still runs, `coverage.json` grows pass by pass, and no pass reports `error` or a burst of `SCRIPT` anomalies. A run that looks broken gets stopped at once and re-planned; never wait for the cap to learn it was broken.
+Check in every 5 minutes while the run is live. Confirm three things: the process still runs, `coverage.json` grows pass by pass, and no pass reports `error` or a burst of `SCRIPT` anomalies. A run that looks broken stops at once. Re-plan it. Never wait for the cap to learn it was broken.
 
 | Output | Content |
 |---|---|
@@ -293,6 +293,12 @@ verdict: open | pass | waived
 persona: P1
 depth: full
 rounds: 1
+covered: []
+# covered lists what a later delta run may trust: one entry per walked path,
+# with the fields the machine passes checked. Example:
+#   - path: H1
+#     route: /clients/new
+#     fields: [Name, Tax number, Email]
 ---
 # UX review: <story title>
 
@@ -318,6 +324,11 @@ rounds: 1
 ## Test changes (file, change, finding)
 ## Rounds (round, new, fixed, open P0/P1/P2)
 ```
+
+The `covered` block is the baseline for the next delta run. It replaces a separate baseline file:
+the latest report with `verdict: pass` is the baseline. A delta run reads it, checks only what is
+new or changed, and lists the rest under Not walked (why) as covered by that story. Artifacts stay
+gitignored; a delta run re-walks the changed path and needs no old recording.
 
 ## 11. Verdicts, tasks and the decisions log
 

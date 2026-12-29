@@ -19,7 +19,7 @@ audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads
 | `ux.log` | Command that prints the server log; `{since}` takes the run start time |
 | `ux.siblings` | New route to an existing route of the same kind |
 | `ux.fields` | Per field label: `class`, `fresh`, `reset`, `limit`, `expect` overrides |
-| `ux.budget` | `agent_steps` (60), `machine_minutes` (30), `light_steps` (20) |
+| `ux.budget` | `agent_steps` (60), `machine_minutes` (30), `delta_steps` (20), `delta_minutes` (10) |
 | `ux.api` | Path prefix of the app's own API calls; default `/api/` |
 | `ux.artifacts_dir` | Gitignored folder for recordings, traces and screenshots |
 | `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
@@ -55,7 +55,7 @@ Write `specs/verifications/<story>-ux-plan.md` from the template in WALK-METHOD 
 
 ```yaml
 story: eNNsYY
-depth: full | light | waived
+depth: full | delta | waived
 persona: P1
 budget: { agent_steps: 60, machine_minutes: 30 }
 status: proposed | approved

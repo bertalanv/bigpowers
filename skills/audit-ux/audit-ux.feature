@@ -45,6 +45,13 @@ Feature: audit-ux walks and stress-tests the screens a story built
     Then the remaining passes report "cut"
     And the report lists them under "Not walked (why)"
 
+  Scenario: A delta run covers only new elements of a screen
+    Given a screen with a previous report at verdict pass
+    And the story adds one field to that screen
+    When audit-ux plans the run
+    Then the plan walks only the new field and its neighbours
+    And the report lists the rest as covered by the earlier story
+
   Scenario: A machine run is checked every 5 minutes
     Given replay.mjs runs in the background
     When 5 minutes pass

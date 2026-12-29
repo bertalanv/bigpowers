@@ -69,7 +69,14 @@ The plan proposes a depth from the change type. The owner confirms it.
 | Depth | Change type | Agent steps | Machine passes |
 |---|---|---|---|
 | full | A new screen or a new flow | 60 | All passes that apply |
-| light | Changed behaviour on an existing screen | 20 | `flow`, `fault`, `fuzz` on changed fields, `sibling`, `log` |
+| delta | Changed behaviour on an existing screen | 20 | Only the new elements, plus open items on the screen |
+| delta | Machine minutes | 10 |  |
+
+A delta run starts from the screen, not the story. Find every `*-ux-review.md` with the screen's
+route template in `covered`. Only `verdict: pass` reports count as covered. Open findings from any
+report on the screen carry over. The diff decides what is new: new fields, actions and states get
+walked and fuzzed; everything else is listed as covered by its story. A change to shared code
+(a form kit, validation, the API client) makes it a full run.
 | waived | Copy, style or layout only, with no behaviour change | 0 | None; the plan records the reason |
 
 ## Budgets
@@ -85,7 +92,7 @@ The plan proposes a depth from the change type. The owner confirms it.
 ## Plan template
 
 ```
-UX plan: <story id> <title>          depth: full | light | waived
+UX plan: <story id> <title>          depth: full | delta | waived
 Budget   <n> agent steps / <m> machine minutes
 Persona  primary <id> (<name>); secondary <id> for <check> | none
 Screens  <route> (new | edited), ...

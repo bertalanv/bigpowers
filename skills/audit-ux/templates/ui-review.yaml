@@ -80,7 +80,8 @@ ux:
   locale: en                    # hu adds Hungarian formats, tax numbers and collation
   budget:
     agent_steps: 60
-    light_steps: 20
+    delta_steps: 20
+    delta_minutes: 10
     machine_minutes: 30
   tenants: {}                   # walk and machine: two scratch tenants, never shared
   roles: {}                     # role: sign-in command writing its storage state; env var names only
