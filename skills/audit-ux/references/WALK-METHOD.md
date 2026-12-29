@@ -126,6 +126,7 @@ Not covered   <item>: <reason>
 - Walk each outbound flow once, for real, against the test system. Watch the status sequence it shows, for example queued, sent, accepted.
 - Note each proposal trigger at the step where it shows, with its XP ID.
 - When a form opens, record its place (route or inline), field count, grouping and focus landing. Check X-FORM-10, X-FORM-11 and X-FORM-12 there.
+- A parent selection with dependent fields gets one walk per option. Check X-FORM-13 on each branch.
 
 The questions follow the cognitive walkthrough (NNG-CW).
 

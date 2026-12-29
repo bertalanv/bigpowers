@@ -150,6 +150,7 @@ audit-ui U-CTL-12 covers field markup. These rules cover field behaviour.
 | X-FORM-10 | The create flow matches the field count and the context: a dialog for 1 to 2 fields, a dedicated page for 3 to 15, steps for more. A many-field create never opens inline under a list or table | walk | P1 | CS-CREATE |
 | X-FORM-11 | A form with more than 8 fields is grouped into named sections (a heading or a fieldset with a legend). A flat list of 10 or more fields is a finding | walk | P1 | MSK-FORM, GOVUK-BTN |
 | X-FORM-12 | Focus moves with the form: opening moves focus to the first field and brings it into view; closing returns focus to the control that opened it | walk, kbd | P1 | WCAG 2.4.3, MWG |
+| X-FORM-13 | Dependent fields stay hidden until their parent selection asks for them (parcel delivery reveals the address, pickup reveals the store). Switching hides them again; required markers apply only while visible, and a hidden field never blocks submit | walk | P1; P0 when a hidden field blocks submit | MSK-FORM, CS-PAT |
 
 ## Feedback and status (X-FB)
 
