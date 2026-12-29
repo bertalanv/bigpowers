@@ -97,9 +97,9 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 ### 7. Fix, test, re-check
 
 1. Fix per REFERENCE § 12. Write or update tests in the repo's own style.
-2. Give each behaviour fix a RED test commit before its GREEN fix commit.
+2. Give each behaviour fix a RED test commit, prove RED with `verify-tdd-red-commit.sh`, then its GREEN fix commit.
 3. Re-run by fix kind (REFERENCE § 13). A structural fix re-walks the whole happy path. It re-runs flow, kbd, mobile and crawl. A behaviour fix re-runs the failed cases and the passes it touches.
-4. Flip each task to `passing` when its verify command exits 0. Stop after round 3 and ask.
+4. Flip each task to `passing` when its verify command exits 0. Run `tests.preflight`. Stop after round 3 and ask.
 
 ### 8. Close
 
@@ -339,6 +339,10 @@ gitignored; a delta run re-walks the changed path and needs no old recording.
 - Append every proposal verdict to the decisions log. A pattern accepted in two stories goes to the owner as a house-rule candidate.
 
 ## 12. Fixes and tests
+
+Fixes follow develop-tdd. One `eNNsYYxN` task per accepted group, with a `verify:` command and `status: failing`.
+RED test commit first, prove RED with `bash scripts/verify-tdd-red-commit.sh`, then the GREEN fix commit.
+Run `tests.preflight` from `ui-review.yaml` before close. A red preflight blocks the hand-off.
 
 - Fix only what an accepted item names. Keep routes, field names, `data-testid` and legal copy unless the item names them.
 - Find the nearest existing tests of the changed screen. Copy their runner, location, naming and assertion style.

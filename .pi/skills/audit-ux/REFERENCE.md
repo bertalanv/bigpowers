@@ -202,6 +202,10 @@ gitignored; a delta run re-walks the changed path and needs no old recording.
 
 ## 12. Fixes and tests
 
+Fixes follow develop-tdd. One `eNNsYYxN` task per accepted group, with a `verify:` command and `status: failing`.
+RED test commit first, prove RED with `bash scripts/verify-tdd-red-commit.sh`, then the GREEN fix commit.
+Run `tests.preflight` from `ui-review.yaml` before close. A red preflight blocks the hand-off.
+
 - Fix only what an accepted item names. Keep routes, field names, `data-testid` and legal copy unless the item names them.
 - Find the nearest existing tests of the changed screen. Copy their runner, location, naming and assertion style.
 - A behaviour fix gets a RED test first: the failing input, the fault, or the interruption from the anomaly.
