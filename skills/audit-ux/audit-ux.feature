@@ -76,8 +76,9 @@ Feature: audit-ux walks and stress-tests the screens a story built
     When audit-ux matches proposal triggers
     Then it does not propose "save and new" for "/clients/new" again
 
-  Scenario: An open P0 blocks the hand-off
+  Scenario: An open P0 or a verdict-less P1 blocks the hand-off
     Given a P0 finding has no fix and no dismissal
+    Or a P1 finding has no verdict
     When audit-ux tries to close
     Then the report keeps "verdict: open"
     And the hand-off to audit-ui does not happen

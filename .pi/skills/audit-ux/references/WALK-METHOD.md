@@ -18,7 +18,7 @@ The agent walks and judges. Scripts repeat what the agent recorded and vary one 
 10. Owner gives a verdict on each finding and each proposal.
 11. Fixes and tests, in the repo's style.
 12. Re-check of the affected steps and cases.
-13. Close: no open P0, every item answered.
+13. Close: no open P0, every P1 has a verdict, every item answered.
 
 ## Inputs
 

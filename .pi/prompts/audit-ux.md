@@ -22,7 +22,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 >
 > **HARD GATE** — Change no product file before the owner gives verdicts on the report.
 >
-> **HARD GATE** — Do NOT hand off while a P0 is open. NEVER edit, skip or delete a test to make a change pass.
+> **HARD GATE** — Do NOT hand off while a P0 is open or a P1 has no verdict. NEVER edit, skip or delete a test to make a change pass.
 
 ## Inputs and outputs
 
@@ -102,7 +102,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 ### 8. Close
 
-1. Close when every item has a verdict and a status, no P0 is open, and every audit-ux task passes.
+1. Close when every item has a verdict and a status. No P0 is open. Every P1 has a verdict. Every audit-ux task passes.
 2. Set `verdict: pass` in the report. Set `handoff.ux_review: closed` in `specs/state.yaml`.
 
 ## Priorities
@@ -110,7 +110,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 | P | Means | Blocks |
 |---|---|---|
 | P0 | Broken: data lost, wrong or duplicated; a dead end; a false success; the task cannot finish; a WCAG A or AA failure in the flow | The hand-off |
-| P1 | Major friction, or behaviour that differs from sibling screens or repo rules | Until the owner gives a verdict |
+| P1 | Major friction, or behaviour that differs from sibling screens or repo rules | The hand-off, until fixed or given a verdict |
 | P2 | Polish | Never |
 | Proposal | An improvement the walk evidence supports | Never |
 
