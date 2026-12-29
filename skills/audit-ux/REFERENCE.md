@@ -156,6 +156,12 @@ verdict: open | pass | waived
 persona: P1
 depth: full
 rounds: 1
+covered: []
+# covered lists what a later delta run may trust: one entry per walked path,
+# with the fields the machine passes checked. Example:
+#   - path: H1
+#     route: /clients/new
+#     fields: [Name, Tax number, Email]
 ---
 # UX review: <story title>
 
@@ -181,6 +187,11 @@ rounds: 1
 ## Test changes (file, change, finding)
 ## Rounds (round, new, fixed, open P0/P1/P2)
 ```
+
+The `covered` block is the baseline for the next delta run. It replaces a separate baseline file:
+the latest report with `verdict: pass` is the baseline. A delta run reads it, checks only what is
+new or changed, and lists the rest under Not walked (why) as covered by that story. Artifacts stay
+gitignored; a delta run re-walks the changed path and needs no old recording.
 
 ## 11. Verdicts, tasks and the decisions log
 
