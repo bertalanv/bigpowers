@@ -76,8 +76,9 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 1. Write `machine-plan.json` from the approved plan (REFERENCE § 7).
 2. Run `node <skill-dir>/scripts/replay.mjs` in the background on the machine tenant.
-3. Walk the unhappy samples by hand while it runs.
-4. Triage every anomaly into a finding, a duplicate or a non-issue. Record each reason.
+3. Check in every 5 minutes: process alive, `coverage.json` growing, no `error` pass, no burst of `SCRIPT` anomalies. A broken run stops at once and gets re-planned.
+4. Walk the unhappy samples by hand while it runs.
+5. Triage every anomaly into a finding, a duplicate or a non-issue. Record each reason.
 
 ### 5. Report
 

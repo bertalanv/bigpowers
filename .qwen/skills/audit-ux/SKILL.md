@@ -76,8 +76,9 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 1. Write `machine-plan.json` from the approved plan (REFERENCE § 7).
 2. Run `node <skill-dir>/scripts/replay.mjs` in the background on the machine tenant.
-3. Walk the unhappy samples by hand while it runs.
-4. Triage every anomaly into a finding, a duplicate or a non-issue. Record each reason.
+3. Check in every 5 minutes: process alive, `coverage.json` growing, no `error` pass, no burst of `SCRIPT` anomalies. A broken run stops at once and gets re-planned.
+4. Walk the unhappy samples by hand while it runs.
+5. Triage every anomaly into a finding, a duplicate or a non-issue. Record each reason.
 
 ### 5. Report
 
@@ -156,7 +157,7 @@ audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads
 | `ux.log` | Command that prints the server log; `{since}` takes the run start time |
 | `ux.siblings` | New route to an existing route of the same kind |
 | `ux.fields` | Per field label: `class`, `fresh`, `reset`, `limit`, `expect` overrides |
-| `ux.budget` | `agent_steps` (60), `machine_minutes` (15), `light_steps` (20) |
+| `ux.budget` | `agent_steps` (60), `machine_minutes` (30), `light_steps` (20) |
 | `ux.api` | Path prefix of the app's own API calls; default `/api/` |
 | `ux.artifacts_dir` | Gitignored folder for recordings, traces and screenshots |
 | `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
@@ -194,7 +195,7 @@ Write `specs/verifications/<story>-ux-plan.md` from the template in WALK-METHOD 
 story: eNNsYY
 depth: full | light | waived
 persona: P1
-budget: { agent_steps: 60, machine_minutes: 15 }
+budget: { agent_steps: 60, machine_minutes: 30 }
 status: proposed | approved
 ```
 
@@ -260,6 +261,8 @@ node <skill-dir>/scripts/replay.mjs --recording <dir>/recording.jsonl --plan <di
 ```
 
 Passes run in the order of `PASSES` in `scripts/lib/plan.mjs`. `log` brackets the run. At the minute cap, the remaining passes report `cut`.
+
+Check in every 5 minutes while the run is live. Confirm three things: the process still runs, `coverage.json` grows pass by pass, and no pass reports `error` or a burst of `SCRIPT` anomalies. A run that looks broken gets stopped at once and re-planned; never wait for the cap to learn it was broken.
 
 | Output | Content |
 |---|---|

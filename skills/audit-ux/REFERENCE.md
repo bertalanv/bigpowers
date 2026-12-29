@@ -19,7 +19,7 @@ audit-ux shares `specs/tech-architecture/ui-review.yaml` with audit-ui. It reads
 | `ux.log` | Command that prints the server log; `{since}` takes the run start time |
 | `ux.siblings` | New route to an existing route of the same kind |
 | `ux.fields` | Per field label: `class`, `fresh`, `reset`, `limit`, `expect` overrides |
-| `ux.budget` | `agent_steps` (60), `machine_minutes` (15), `light_steps` (20) |
+| `ux.budget` | `agent_steps` (60), `machine_minutes` (30), `light_steps` (20) |
 | `ux.api` | Path prefix of the app's own API calls; default `/api/` |
 | `ux.artifacts_dir` | Gitignored folder for recordings, traces and screenshots |
 | `setup` | The one-time repo setup marker (status, date, by). Setup writes `done`; audit-ux stops without it |
@@ -57,7 +57,7 @@ Write `specs/verifications/<story>-ux-plan.md` from the template in WALK-METHOD 
 story: eNNsYY
 depth: full | light | waived
 persona: P1
-budget: { agent_steps: 60, machine_minutes: 15 }
+budget: { agent_steps: 60, machine_minutes: 30 }
 status: proposed | approved
 ```
 
@@ -123,6 +123,8 @@ node <skill-dir>/scripts/replay.mjs --recording <dir>/recording.jsonl --plan <di
 ```
 
 Passes run in the order of `PASSES` in `scripts/lib/plan.mjs`. `log` brackets the run. At the minute cap, the remaining passes report `cut`.
+
+Check in every 5 minutes while the run is live. Confirm three things: the process still runs, `coverage.json` grows pass by pass, and no pass reports `error` or a burst of `SCRIPT` anomalies. A run that looks broken stops at once. Re-plan it. Never wait for the cap to learn it was broken.
 
 | Output | Content |
 |---|---|

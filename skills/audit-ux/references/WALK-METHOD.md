@@ -29,7 +29,7 @@ The agent walks and judges. Scripts repeat what the agent recorded and vary one 
 | Repo rules | Design system, CONVENTIONS, glossary, `ux-decisions.md` | Use the defaults in UX-RULES.md |
 | Scratch tenants, role accounts, seed and reset commands | Repo config | Stop and ask; offer to write the seeder as a task |
 | Never-trigger list | Repo config, plus every outbound action the walk finds | Treat issue, send, email and pay as never-trigger |
-| Budgets | Repo config | 60 agent steps, 15 machine minutes |
+| Budgets | Repo config | 60 agent steps, 30 machine minutes |
 
 ## Personas
 
@@ -162,6 +162,8 @@ Every error code that the recorded endpoints can return gets one outcome in the 
 ## Machine passes
 
 Every pass replays the agent's recording. No pass invents its own path. The agent triages each anomaly into a finding, a duplicate or a non-issue, and records the reason.
+
+The run gets a check-in every 5 minutes: process alive, `coverage.json` growing, no `error` pass and no burst of `SCRIPT` anomalies. A broken run stops at once. The agent re-plans instead of waiting for the cap.
 
 | Pass | What it does | It reports an anomaly when | Needs |
 |---|---|---|---|

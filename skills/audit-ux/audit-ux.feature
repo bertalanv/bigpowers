@@ -40,10 +40,16 @@ Feature: audit-ux walks and stress-tests the screens a story built
     And the agent walks the issue flow once by hand on the test system
 
   Scenario: A budget cap stops the run
-    Given the machine budget is 15 minutes
-    When the passes reach 15 minutes
+    Given the machine budget is 30 minutes
+    When the passes reach 30 minutes
     Then the remaining passes report "cut"
     And the report lists them under "Not walked (why)"
+
+  Scenario: A machine run is checked every 5 minutes
+    Given replay.mjs runs in the background
+    When 5 minutes pass
+    Then the agent confirms the process runs, coverage grows and no pass errored
+    And a broken run stops at once instead of waiting for the cap
 
   Scenario: A lost input on a server error is a P0 finding
     Given the save request answers 500
