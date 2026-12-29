@@ -99,7 +99,7 @@ The agent judges each step. Scripts repeat the agent's recording and vary one th
 
 1. Fix per REFERENCE § 12. Write or update tests in the repo's own style.
 2. Give each behaviour fix a RED test commit before its GREEN fix commit.
-3. Re-run the failed machine cases and every pass the fix touches. Re-walk only the touched steps.
+3. Re-run by fix kind (REFERENCE § 13). A structural fix re-walks the whole happy path. It re-runs flow, kbd, mobile and crawl. A behaviour fix re-runs the failed cases and the passes it touches.
 4. Flip each task to `passing` when its verify command exits 0. Stop after round 3 and ask.
 
 ### 8. Close
@@ -350,8 +350,16 @@ gitignored; a delta run re-walks the changed path and needs no old recording.
 
 ## 13. Re-check and close
 
-- Re-run `replay.mjs` with `--passes` limited to the failed passes and the passes the fix touches.
-- Re-walk only the touched steps. Re-record a step when its target changed.
+Re-run by fix kind. The failed cases always re-run.
+
+| Fix kind | Re-walk | Re-run |
+|---|---|---|
+| Structural: a new route, a modal becomes a page, steps added or removed, a field moves screens | The whole happy path; re-record the steps | flow, kbd, mobile, crawl, fuzz on the touched form, plus the failed passes |
+| Behaviour: validation, an error message, a default, a value read-back | The touched steps only | The failed cases and the passes that cover that behaviour (fuzz, fault, role, state) |
+| Look only: spacing, a label, a colour | None | The screenshot re-check; no machine passes |
+
+- A structural fix changes navigation, focus, back and the URL. Passes that only check field values miss all of it.
+- Re-record a step when its target changed.
 - Round 3 without a close means stop and ask the owner.
 - Close per SKILL.md § 8. Reset both tenants.
 

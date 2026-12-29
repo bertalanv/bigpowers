@@ -211,8 +211,16 @@ gitignored; a delta run re-walks the changed path and needs no old recording.
 
 ## 13. Re-check and close
 
-- Re-run `replay.mjs` with `--passes` limited to the failed passes and the passes the fix touches.
-- Re-walk only the touched steps. Re-record a step when its target changed.
+Re-run by fix kind. The failed cases always re-run.
+
+| Fix kind | Re-walk | Re-run |
+|---|---|---|
+| Structural: a new route, a modal becomes a page, steps added or removed, a field moves screens | The whole happy path; re-record the steps | flow, kbd, mobile, crawl, fuzz on the touched form, plus the failed passes |
+| Behaviour: validation, an error message, a default, a value read-back | The touched steps only | The failed cases and the passes that cover that behaviour (fuzz, fault, role, state) |
+| Look only: spacing, a label, a colour | None | The screenshot re-check; no machine passes |
+
+- A structural fix changes navigation, focus, back and the URL. Passes that only check field values miss all of it.
+- Re-record a step when its target changed.
 - Round 3 without a close means stop and ask the owner.
 - Close per SKILL.md § 8. Reset both tenants.
 
